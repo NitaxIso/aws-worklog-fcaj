@@ -19,7 +19,7 @@ Hướng dẫn thực hành theo từng bước (`Step-by-Step`) triển khai n�
 | :--- | :--- | :---: |
 | **5.1** | [Tổng quan về Workshop & Kiến trúc AWS](5.1-Workshop-overview/) | ✅ Hoàn thành |
 | **5.2** | [Các bước chuẩn bị (Region, CloudShell, Mã nguồn)](5.2-Prerequisite/) | ✅ Hoàn thành |
-| **5.3** | [Khởi tạo Hạ tầng AWS 3 Tầng (8 bước: VPC → S3 Endpoint)](5.3-S3-vpc/) | ✅ Hoàn thành |
-| **5.4** | [Triển khai MediMind AI, EFS & Auto Scaling (8 bước: ECR → ASG 2 AZ)](5.4-S3-onprem/) | ✅ Hoàn thành |
+| **5.3** | [Khởi tạo Hạ tầng AWS 3 Tầng Multi-AZ (9 bước: VPC → 2 NAT GW & S3 Endpoint)](5.3-S3-vpc/) | ✅ Hoàn thành |
+| **5.4** | [Triển khai MediMind AI, EFS & Auto Scaling 2 EC2 (9 bước: ECR → 2/2 Healthy Multi-AZ)](5.4-S3-onprem/) | ✅ Hoàn thành |
 | **5.5** | [Vận hành CloudWatch, Kiểm soát Chi phí & Kiểm thử](5.5-Policy/) | ✅ Hoàn thành |
 | **5.6** | [Dọn dẹp tài nguyên AWS](5.6-Cleanup/) | ⏳ Chưa thực hiện |
