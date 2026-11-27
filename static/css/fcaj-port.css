@@ -130,13 +130,13 @@ button, a, input {
   font-size: 12.5px;
 }
 
-/* Quiet borderless inline code pills (zero visual noise) */
+/* Quiet inline code: clean monospace without noisy gray barcode boxes */
 #fcaj-native code {
-  font: 500 12.5px/1.45 var(--fc-font-mono);
-  background: var(--fc-soft);
-  color: #1e293b;
-  padding: 2px 6px;
-  border-radius: 5px;
+  font: 500 13px/1.45 var(--fc-font-mono);
+  background: transparent;
+  color: #0f172a;
+  padding: 0;
+  border-radius: 0;
   border: 0;
   word-break: break-word;
 }
@@ -910,7 +910,18 @@ button, a, input {
   background: #f8fafc;
 }
 
-#fcaj-native td a,
+#fcaj-native td a {
+  color: var(--fc-accent) !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+
+#fcaj-native td a:hover {
+  text-decoration: none !important;
+  opacity: 0.78;
+}
+
 .fc-document a,
 .fc-article a {
   color: var(--fc-accent) !important;
@@ -919,7 +930,6 @@ button, a, input {
   text-underline-offset: 3px;
 }
 
-#fcaj-native td a:hover,
 .fc-document a:hover,
 .fc-article a:hover {
   text-decoration-color: var(--fc-accent) !important;
@@ -2385,22 +2395,26 @@ button, a, input {
 }
 
 .fc-ws-chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 8px;
 }
 
 .fc-ws-chips a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 11px;
   border: 1px solid var(--fc-line);
   border-radius: 8px;
   background: var(--fc-bg);
   font-size: 12.5px;
   font-weight: 500;
   color: var(--fc-text) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
@@ -2417,8 +2431,186 @@ button, a, input {
 }
 
 .fc-ws-step-card {
-  padding: 28px 32px;
+  padding: 0;
   scroll-margin-top: 84px;
+}
+
+.fc-ws-step-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 26px;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.15s;
+}
+
+.fc-ws-step-summary-bar::-webkit-details-marker {
+  display: none;
+}
+
+.fc-ws-step-summary-bar:hover {
+  background: var(--fc-bg);
+}
+
+.fc-ws-step-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.fc-ws-step-title-group h3 {
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  color: var(--fc-ink);
+}
+
+.fc-ws-step-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fc-font-mono);
+  font-size: 11.5px;
+  color: var(--fc-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fc-ws-step-chevron {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--fc-accent);
+  transition: transform 0.15s ease;
+}
+
+.fc-ws-step-card[open] > .fc-ws-step-summary-bar {
+  border-bottom: 1px solid var(--fc-line-soft);
+}
+
+.fc-ws-step-card[open] .fc-ws-step-chevron {
+  transform: rotate(90deg);
+}
+
+.fc-ws-step-body {
+  padding: 22px 26px 26px;
+}
+
+.fc-ws-step-body > .fc-ws-step-summary,
+.fc-prop-lead,
+.fc-prose-body {
+  max-width: 74ch;
+}
+
+/* Clean 3-Card Cost Highlight Strip in Proposal 2.6 */
+.fc-cost-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 20px;
+}
+
+.fc-cost-card {
+  border: 1px solid var(--fc-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  background: var(--fc-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fc-cost-card.featured {
+  background: var(--fc-accent-soft);
+  border-color: var(--fc-accent-line);
+}
+
+.fc-cost-card small {
+  font-family: var(--fc-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fc-muted);
+}
+
+.fc-cost-card.featured small {
+  color: var(--fc-accent);
+}
+
+.fc-cost-card strong {
+  font-family: var(--fc-font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fc-ink);
+  line-height: 1.2;
+}
+
+.fc-cost-card span {
+  font-size: 12.5px;
+  color: var(--fc-muted);
+  line-height: 1.5;
+}
+
+.fc-calc-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  border: 1px solid var(--fc-line);
+  border-radius: 12px;
+  background: var(--fc-bg);
+}
+
+.fc-calc-cta p {
+  font-size: 13.5px;
+  color: var(--fc-body);
+  line-height: 1.55;
+  flex: 1;
+  min-width: 240px;
+}
+
+.fc-calc-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fc-calc-cta a.fc-button {
+  text-decoration: none !important;
+  flex-shrink: 0;
+}
+
+.fc-calc-cta a.fc-button.primary {
+  color: #ffffff !important;
+}
+
+.fc-mentor-fold .fc-arch-figure {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--fc-line);
+  border-radius: 0;
+}
+
+@media (max-width: 767px) {
+  .fc-cost-cards {
+    grid-template-columns: 1fr;
+  }
+  .fc-ws-step-summary-bar {
+    padding: 16px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fc-ws-step-body {
+    padding: 18px;
+  }
 }
 
 .fc-ws-code-fold > summary {

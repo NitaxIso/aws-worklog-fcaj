@@ -95,8 +95,6 @@ However, before production deployment, businesses still need to assess actual co
 
 [Open source document (OneDrive)](https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza)
 
-> Source document provided by the user; the publication date or AWS Study Group post link has not been verified.
-
 ### Architecture diagram
 
 ![Architecture diagram](images/notify-otp-architecture.png)
