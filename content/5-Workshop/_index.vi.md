@@ -1,17 +1,25 @@
 ---
 title: "Workshop"
-date: 2026-09-14
+date: "2026-11-27"
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
 ---
 
-> 📌 **Trạng thái mục 5 (Workshop):** Hiện đang để trống vì bài thực hành Hands-on Lab đang trong giai đoạn thiết kế. Dưới đây là cấu trúc 6 phần chuẩn sẽ được biên soạn chi tiết:
+# 5. Workshop Thực hành — Xây dựng & Triển khai MediMind Clinical AI trên AWS
 
-### Nội dung chính
-1. [Tổng quan về Workshop (Workshop Overview)](5.1-Workshop-overview/)
-2. [Các bước chuẩn bị (Prerequisites)](5.2-Prerequisite/)
-3. [Triển khai hạ tầng & dịch vụ cốt lõi (Core Infrastructure)](5.3-S3-vpc/)
-4. [Triển khai ứng dụng & tích hợp (Application & Integration)](5.4-S3-onprem/)
-5. [Kiểm thử, chính sách bảo mật & dự toán chi phí (Policy & Validation)](5.5-Policy/)
-6. [Dọn dẹp tài nguyên (Clean up Resources)](5.6-Cleanup/)
+Hướng dẫn thực hành theo từng bước (`Step-by-Step`) triển khai nền tảng trợ lý y tế lâm sàng **MediMind Clinical AI** trên kiến trúc **AWS VPC 3 tầng (`10.0.0.0/16`)** tại khu vực **`ap-southeast-1` (Singapore)**.
+
+- **Ứng dụng đang chạy Live HTTPS:** https://d2typ9pphzk4as.cloudfront.net
+- **Mã nguồn triển khai (`main`):** https://github.com/khiemdong2005/chatbot_medical
+
+## Lộ trình thực hành (6 chương)
+
+| Chương | Nội dung | Trạng thái |
+| :--- | :--- | :---: |
+| **5.1** | [Tổng quan về Workshop & Kiến trúc AWS](5.1-Workshop-overview/) | ✅ Hoàn thành |
+| **5.2** | [Các bước chuẩn bị (Region, CloudShell, Mã nguồn)](5.2-Prerequisite/) | ✅ Hoàn thành |
+| **5.3** | [Khởi tạo Hạ tầng AWS 3 Tầng (8 bước: VPC → S3 Endpoint)](5.3-S3-vpc/) | ✅ Hoàn thành |
+| **5.4** | [Triển khai MediMind AI, EFS & Auto Scaling (8 bước: ECR → ASG 2 AZ)](5.4-S3-onprem/) | ✅ Hoàn thành |
+| **5.5** | [Vận hành CloudWatch, Kiểm soát Chi phí & Kiểm thử](5.5-Policy/) | ✅ Hoàn thành |
+| **5.6** | [Dọn dẹp tài nguyên AWS](5.6-Cleanup/) | ⏳ Chưa thực hiện |

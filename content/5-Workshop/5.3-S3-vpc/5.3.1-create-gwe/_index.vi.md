@@ -1,10 +1,10 @@
 ---
-title: "Bước 5.3.1 - Khởi tạo thành phần hạ tầng"
-date: 2026-09-14
+title: "Cấu hình VPC, Subnet, Security Group & IAM Role"
+date: 2026-11-27
 weight: 1
 chapter: false
-pre: " <b> 5.3.1. </b> "
+pre: " <b> 5.3.1 </b> "
 ---
 
-> 📌 **Trạng thái mục 5.3.1. (Bước 5.3.1 - Khởi tạo thành phần hạ tầng):** Hiện đang để trống.
-> **Dự định thực hiện:** Dự định trình bày chi tiết thao tác cấu hình thành phần hạ tầng bước 5.3.1.
+### Tạo VPC `medimind-vpc`, 6 Subnets, IGW, NAT Gateway, 3 Route Tables, 3 SG & IAM Role
+Xem toàn bộ lệnh CloudShell chi tiết và ảnh minh chứng (Ảnh 03, 04, 05) tại mục [5.3. Khởi tạo Hạ tầng AWS 3 Tầng](../).

@@ -1,10 +1,9 @@
 ---
-title: "Step 5.4.2 - Configure Service Endpoint"
-date: 2026-09-14
+title: "Private EC2, EBS & Auto-RAG Deployment"
+date: 2026-11-27
 weight: 2
 chapter: false
-pre: " <b> 5.4.2. </b> "
+pre: " <b> 5.4.2 </b> "
 ---
 
-> 📌 **Status for 5.4.2. (Step 5.4.2 - Configure Service Endpoint):** Currently left empty.
-> **Planned Content:** Planned to document step 5.4.2 endpoint configuration.
+Launched Private EC2 `medimind-app-server` (`t3.small`, 20 GB Encrypted gp3 EBS), mounted `/mnt/medimind-data`, and launched container with auto-RAG ingestion. See Figures 10–11 in [5.4](../).

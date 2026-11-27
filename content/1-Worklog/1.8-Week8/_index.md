@@ -1,31 +1,44 @@
 ---
 report_key: "worklogs"
 report_language: "en"
-report_fields: {"objectives":"","achievements":"","tasks":[]}
+report_fields: {"objectives":"- Google OAuth 2.0 & 6-Digit OTP: Connect Frontend–Backend workflows, build separate Google OAuth 2.0 sign-in/sign-up flows (HMAC state, WebView Guard, deferred DB creation), and integrate OTP delivery via Gmail SMTP/SpeedSMS.\n- Personal Clinical Profile & EHR Privacy: Redesign the clinical profile UI (8-digit Clinical ID, 34 provinces/cities), add Eye Masking for 7 sensitive fields, 3-tier storage, and Privacy-First guest protection.\n- Bilingual UI (VI ↔ EN) & SPA: Synchronize VI/EN localization, finalize the 4-group Settings tab, implement URL Hash Routing, Light/Dark Theme, and Floating Chatbox.\n- Staging Blueprint & Blog 2 — AWS CloudTrail: Review preliminary infrastructure diagrams/cost estimates and finalize the AWS CloudTrail blog in BlogsPosted.","achievements":"1. Google OAuth 2.0, OTP & Frontend–Backend Integration:\n- Secure Authentication Flow: Completed separate Google OAuth 2.0 sign-in/sign-up (HMAC state protection, WebView Guard, Account Chooser) paired with 6-digit OTP via Gmail SMTP and SpeedSMS Vietnam.\n- Validation & Feedback: Tested missing/malformed inputs and aligned loading, success, and error states with Backend API responses.\n\n2. Personal Clinical Profile (EHR Privacy) & Bilingual SPA:\n- Sensitive Data Protection: Delivered 1:2 Clinical Profile UI (8-digit Clinical ID, 34 provinces/cities), Eye Masking across 7 sensitive fields, 3-tier storage (sessionStorage + DB + 0.01s cross-tab sync), and Privacy-First guest handling.\n- SPA UX Polish: Synchronized VI ↔ EN localization, 4-group Settings tab, URL Hash Routing preserving state across reloads, Light/Dark Theme, and Floating Chatbox.\n\n3. Deployment Blueprint & Technical Blog 2 — AWS CloudTrail:\n- Staging Preparation: Completed preliminary infrastructure diagram and initial cost estimate.\n- Article Completion: Finalized Blog 2 on AWS CloudTrail and clarified CloudTrail auditing versus GuardDuty threat detection.\n\n4. Next Week Plan:\n- Week 9 Focus: Planned — Prepare VPC networking, IAM/Security Groups, database connectivity, study KMS/WAF, and complete Blog 3 on AWS End User Messaging Notify.","tasks":[{"day":"2","desc":"- Connect a sample user workflow from Frontend to Backend.\n- Validate request payloads and API response structures.","start":"2026-11-02","end":"2026-11-02","ref":"[Frontend Integration with API Gateway](https://000135.awsfcaj.com/); [Frontend for Serverless APIs](https://000079.awsfcaj.com/)"},{"day":"3","desc":"- Test missing fields, invalid formats, and not-found error paths.\n- Draft the AWS CloudTrail article covering Event history, management events, and data events.\n- Complete Google OAuth 2.0 & 6-digit OTP: Built separate sign-in/sign-up flows via Google OAuth 2.0 (HMAC state protection, WebView Guard, Google Account Chooser, deferred DB creation); integrated OTP delivery via Gmail SMTP and SpeedSMS Vietnam.","start":"2026-11-03","end":"2026-11-03","ref":"[Building Serverless APIs](https://000066.awsfcaj.com/); [CloudTrail Blog](https://github.com/NitaxIso/aws-worklog-fcaj/blob/main/content/3-BlogsPosted/3.2-Blog2/_index.md)"},{"day":"4","desc":"- Refine loading, success, and error UI states.\n- Align client-side notifications with Backend API responses.\n- Personal Clinical Profile & EHR Privacy: Redesigned the profile UI (1:2 layout, 8-digit Unique Clinical ID, 34 provinces/cities); added Eye Masking for 7 sensitive fields; implemented 3-tier storage (sessionStorage + DB + 0.01s cross-tab sync) and Privacy-First handling removing mock data for guests.","start":"2026-11-04","end":"2026-11-04","ref":"[Frontend for Serverless APIs](https://000079.awsfcaj.com/)"},{"day":"5","desc":"- Review environment configuration and connection settings.\n- Check CloudTrail event recording scope, cost considerations, and citations.\n- Bilingual UI (VI ↔ EN) & Settings: Synchronized Vietnamese/English localization across the full interface and completed the Settings tab with 4 configuration groups.","start":"2026-11-05","end":"2026-11-05","ref":"[Secrets Manager](https://000096.awsfcaj.com/); [IAM](https://000002.awsfcaj.com/)"},{"day":"6","desc":"- Finalize infrastructure diagrams and preliminary cost estimates.\n- Audit layout, diagram, and links to complete the CloudTrail blog in BlogsPosted.\n- Implemented URL Hash Routing to preserve state on reload, standardized Light/Dark Theme, and added a Floating Chatbox.","start":"2026-11-06","end":"2026-11-06","ref":"[Highly Available Web Applications](https://000101.awsfcaj.com/); [AWS Budgets](https://000007.awsfcaj.com/); [BlogsPosted](https://github.com/NitaxIso/aws-worklog-fcaj/tree/main/content/3-BlogsPosted)"}]}
 report_index: 7
 title: "Week 8 Worklog"
-date: 2026-09-14
+date: 2026-11-02
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-> 📌 **Status for 1.8 (Week 8 Worklog):** Currently left empty pending Week 8 worklog upload.
-> **Planned Content for Week 8:** Finalize capstone project requirements, design the AWS Solution Architecture diagram, and complete the Project Proposal & AWS Pricing Calculator estimate.
-
 ### Week 8 Objectives:
 
-* *(Empty — Planned to list Week 8 learning and hands-on objectives here)*
+* **Google OAuth 2.0 & 6-Digit OTP:** Connect Frontend–Backend workflows, build separate Google OAuth 2.0 sign-in/sign-up flows (HMAC state, WebView Guard, deferred DB creation), and integrate OTP delivery via Gmail SMTP/SpeedSMS.
+* **Personal Clinical Profile & EHR Privacy:** Redesign the clinical profile UI (8-digit Clinical ID, 34 provinces/cities), add Eye Masking for 7 sensitive fields, 3-tier storage, and Privacy-First guest protection.
+* **Bilingual UI (VI ↔ EN) & SPA:** Synchronize VI/EN localization, finalize the 4-group Settings tab, implement URL Hash Routing, Light/Dark Theme, and Floating Chatbox.
+* **Staging Blueprint & Blog 2 — AWS CloudTrail:** Review preliminary infrastructure diagrams/cost estimates and finalize the AWS CloudTrail blog in BlogsPosted.
 
 ### Tasks to be carried out this week:
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | *(Planned to record Monday tasks for Week 8)* | — | — | — |
-| 3 | *(Planned to record Tuesday tasks for Week 8)* | — | — | — |
-| 4 | *(Planned to record Wednesday tasks for Week 8)* | — | — | — |
-| 5 | *(Planned to record Thursday tasks for Week 8)* | — | — | — |
-| 6 | *(Planned to record Friday tasks for Week 8)* | — | — | — |
+| 2 | - Connect a sample user workflow from Frontend to Backend.<br>- Validate request payloads and API response structures. | 02/11/2026 | 02/11/2026 | [Frontend Integration with API Gateway](https://000135.awsfcaj.com/); [Frontend for Serverless APIs](https://000079.awsfcaj.com/) |
+| 3 | - Test missing fields, invalid formats, and not-found error paths.<br>- Draft the AWS CloudTrail article covering Event history, management events, and data events.<br>- Complete Google OAuth 2.0 & 6-digit OTP: Built separate sign-in/sign-up flows via Google OAuth 2.0 (HMAC state protection, WebView Guard, Google Account Chooser, deferred DB creation); integrated OTP delivery via Gmail SMTP and SpeedSMS Vietnam. | 03/11/2026 | 03/11/2026 | [Building Serverless APIs](https://000066.awsfcaj.com/); [CloudTrail Blog](https://github.com/NitaxIso/aws-worklog-fcaj/blob/main/content/3-BlogsPosted/3.2-Blog2/_index.md) |
+| 4 | - Refine loading, success, and error UI states.<br>- Align client-side notifications with Backend API responses.<br>- Personal Clinical Profile & EHR Privacy: Redesigned the profile UI (1:2 layout, 8-digit Unique Clinical ID, 34 provinces/cities); added Eye Masking for 7 sensitive fields; implemented 3-tier storage (sessionStorage + DB + 0.01s cross-tab sync) and Privacy-First handling removing mock data for guests. | 04/11/2026 | 04/11/2026 | [Frontend for Serverless APIs](https://000079.awsfcaj.com/) |
+| 5 | - Review environment configuration and connection settings.<br>- Check CloudTrail event recording scope, cost considerations, and citations.<br>- Bilingual UI (VI ↔ EN) & Settings: Synchronized Vietnamese/English localization across the full interface and completed the Settings tab with 4 configuration groups. | 05/11/2026 | 05/11/2026 | [Secrets Manager](https://000096.awsfcaj.com/); [IAM](https://000002.awsfcaj.com/) |
+| 6 | - Finalize infrastructure diagrams and preliminary cost estimates.<br>- Audit layout, diagram, and links to complete the CloudTrail blog in BlogsPosted.<br>- Implemented URL Hash Routing to preserve state on reload, standardized Light/Dark Theme, and added a Floating Chatbox. | 06/11/2026 | 06/11/2026 | [Highly Available Web Applications](https://000101.awsfcaj.com/); [AWS Budgets](https://000007.awsfcaj.com/); [BlogsPosted](https://github.com/NitaxIso/aws-worklog-fcaj/tree/main/content/3-BlogsPosted) |
 
 ### Week 8 Achievements:
 
-* *(Empty — Planned to summarize Week 8 technical achievements and completed labs here)*
+* **1. Google OAuth 2.0, OTP & Frontend–Backend Integration:**
+  * **Secure Authentication Flow:** Completed separate Google OAuth 2.0 sign-in/sign-up (HMAC state protection, WebView Guard, Account Chooser) paired with 6-digit OTP via Gmail SMTP and SpeedSMS Vietnam.
+  * **Validation & Feedback:** Tested missing/malformed inputs and aligned loading, success, and error states with Backend API responses.
+
+* **2. Personal Clinical Profile (EHR Privacy) & Bilingual SPA:**
+  * **Sensitive Data Protection:** Delivered 1:2 Clinical Profile UI (8-digit Clinical ID, 34 provinces/cities), Eye Masking across 7 sensitive fields, 3-tier storage (sessionStorage + DB + 0.01s cross-tab sync), and Privacy-First guest handling.
+  * **SPA UX Polish:** Synchronized VI ↔ EN localization, 4-group Settings tab, URL Hash Routing preserving state across reloads, Light/Dark Theme, and Floating Chatbox.
+
+* **3. Deployment Blueprint & Technical Blog 2 — AWS CloudTrail:**
+  * **Staging Preparation:** Completed preliminary infrastructure diagram and initial cost estimate.
+  * **Article Completion:** Finalized Blog 2 on AWS CloudTrail and clarified CloudTrail auditing versus GuardDuty threat detection.
+
+* **4. Next Week Plan:**
+  * **Week 9 Focus:** Planned — Prepare VPC networking, IAM/Security Groups, database connectivity, study KMS/WAF, and complete Blog 3 on AWS End User Messaging Notify.

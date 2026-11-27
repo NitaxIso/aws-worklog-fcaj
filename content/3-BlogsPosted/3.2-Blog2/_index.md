@@ -82,3 +82,7 @@ Combine CloudTrail with **IAM** (permission control) and **GuardDuty** (anomaly 
 ### Architecture diagram
 
 ![Architecture diagram](images/cloudtrail-architecture.png)
+
+### Publication evidence on AWS Study Group VN
+
+![Publication evidence of AWS CloudTrail article on AWS Study Group VN](images/cloudtrail-aws-study-group-post.jpg)

@@ -1,10 +1,9 @@
 ---
-title: "Bước 5.4.2 - Cấu hình kết nối dịch vụ"
-date: 2026-09-14
+title: "Triển khai EC2 Private, EBS & Auto-RAG"
+date: 2026-11-27
 weight: 2
 chapter: false
-pre: " <b> 5.4.2. </b> "
+pre: " <b> 5.4.2 </b> "
 ---
 
-> 📌 **Trạng thái mục 5.4.2. (Bước 5.4.2 - Cấu hình kết nối dịch vụ):** Hiện đang để trống.
-> **Dự định thực hiện:** Dự định trình bày chi tiết cấu hình kết nối dịch vụ tại bước 5.4.2.
+Đã khởi tạo EC2 `medimind-app-server` (`t3.small`, Private App Subnet, 20 GB EBS gp3 Encrypted), mount `/mnt/medimind-data` và chạy container tự nạp 364 tài liệu RAG. Xem Ảnh 10–11 tại [5.4](../).

@@ -1,6 +1,6 @@
 /* Repository-only report reader. Browser report storage is intentionally never read or deleted. */
 'use strict';
-const reportPaths = ["content/_index.md", "content/_index.vi.md", "content/1-Worklog/_index.md", "content/1-Worklog/_index.vi.md", "content/2-Proposal/_index.md", "content/2-Proposal/_index.vi.md", "content/3-BlogsPosted/_index.md", "content/3-BlogsPosted/_index.vi.md", "content/4-EventParticipated/_index.md", "content/4-EventParticipated/_index.vi.md", "content/5-Workshop/_index.md", "content/5-Workshop/_index.vi.md", "content/6-Self-evaluation/_index.md", "content/6-Self-evaluation/_index.vi.md", "content/7-Feedback/_index.md", "content/7-Feedback/_index.vi.md", "content/5-Workshop/5.1-Workshop-overview/_index.md", "content/5-Workshop/5.1-Workshop-overview/_index.vi.md", "content/5-Workshop/5.2-Prerequisite/_index.md", "content/5-Workshop/5.2-Prerequisite/_index.vi.md", "content/5-Workshop/5.3-S3-vpc/_index.md", "content/5-Workshop/5.3-S3-vpc/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/_index.md", "content/5-Workshop/5.4-S3-onprem/_index.vi.md", "content/5-Workshop/5.5-Policy/_index.md", "content/5-Workshop/5.5-Policy/_index.vi.md", "content/5-Workshop/5.6-Cleanup/_index.md", "content/5-Workshop/5.6-Cleanup/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.1-prepare/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.1-prepare/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.2-create-interface-endpoint/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.2-create-interface-endpoint/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.3-test-endpoint/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.3-test-endpoint/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.4-dns-simulation/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.4-dns-simulation/_index.vi.md", "content/5-Workshop/5.3-S3-vpc/5.3.1-create-gwe/_index.md", "content/5-Workshop/5.3-S3-vpc/5.3.1-create-gwe/_index.vi.md", "content/5-Workshop/5.3-S3-vpc/5.3.2-test-gwe/_index.md", "content/5-Workshop/5.3-S3-vpc/5.3.2-test-gwe/_index.vi.md", "content/4-EventParticipated/4.1-Event1/_index.md", "content/4-EventParticipated/4.1-Event1/_index.vi.md", "content/4-EventParticipated/4.2-Event2/_index.md", "content/4-EventParticipated/4.2-Event2/_index.vi.md", "content/4-EventParticipated/4.3-Event3/_index.md", "content/4-EventParticipated/4.3-Event3/_index.vi.md", "content/3-BlogsPosted/3.1-Blog1/_index.md", "content/3-BlogsPosted/3.1-Blog1/_index.vi.md", "content/3-BlogsPosted/3.2-Blog2/_index.md", "content/3-BlogsPosted/3.2-Blog2/_index.vi.md", "content/3-BlogsPosted/3.3-Blog3/_index.md", "content/3-BlogsPosted/3.3-Blog3/_index.vi.md", "content/1-Worklog/1.1-Week1/_index.md", "content/1-Worklog/1.1-Week1/_index.vi.md", "content/1-Worklog/1.10-Week10/_index.md", "content/1-Worklog/1.10-Week10/_index.vi.md", "content/1-Worklog/1.11-Week11/_index.md", "content/1-Worklog/1.11-Week11/_index.vi.md", "content/1-Worklog/1.12-Week12/_index.md", "content/1-Worklog/1.12-Week12/_index.vi.md", "content/1-Worklog/1.2-Week2/_index.md", "content/1-Worklog/1.2-Week2/_index.vi.md", "content/1-Worklog/1.3-Week3/_index.md", "content/1-Worklog/1.3-Week3/_index.vi.md", "content/1-Worklog/1.4-Week4/_index.md", "content/1-Worklog/1.4-Week4/_index.vi.md", "content/1-Worklog/1.5-Week5/_index.md", "content/1-Worklog/1.5-Week5/_index.vi.md", "content/1-Worklog/1.6-Week6/_index.md", "content/1-Worklog/1.6-Week6/_index.vi.md", "content/1-Worklog/1.7-Week7/_index.md", "content/1-Worklog/1.7-Week7/_index.vi.md", "content/1-Worklog/1.8-Week8/_index.md", "content/1-Worklog/1.8-Week8/_index.vi.md", "content/1-Worklog/1.9-Week9/_index.md", "content/1-Worklog/1.9-Week9/_index.vi.md"];
+const reportPaths = ["content/_index.md", "content/_index.vi.md", "content/1-Worklog/_index.md", "content/1-Worklog/_index.vi.md", "content/2-Proposal/_index.md", "content/2-Proposal/_index.vi.md", "content/3-BlogsPosted/_index.md", "content/3-BlogsPosted/_index.vi.md", "content/4-EventParticipated/_index.md", "content/4-EventParticipated/_index.vi.md", "content/5-Workshop/_index.md", "content/5-Workshop/_index.vi.md", "content/6-Self-evaluation/_index.md", "content/6-Self-evaluation/_index.vi.md", "content/7-Feedback/_index.md", "content/7-Feedback/_index.vi.md", "content/5-Workshop/5.1-Workshop-overview/_index.md", "content/5-Workshop/5.1-Workshop-overview/_index.vi.md", "content/5-Workshop/5.2-Prerequisite/_index.md", "content/5-Workshop/5.2-Prerequisite/_index.vi.md", "content/5-Workshop/5.3-S3-vpc/_index.md", "content/5-Workshop/5.3-S3-vpc/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/_index.md", "content/5-Workshop/5.4-S3-onprem/_index.vi.md", "content/5-Workshop/5.5-Policy/_index.md", "content/5-Workshop/5.5-Policy/_index.vi.md", "content/5-Workshop/5.6-Cleanup/_index.md", "content/5-Workshop/5.6-Cleanup/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.1-prepare/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.1-prepare/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.2-create-interface-endpoint/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.2-create-interface-endpoint/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.3-test-endpoint/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.3-test-endpoint/_index.vi.md", "content/5-Workshop/5.4-S3-onprem/5.4.4-dns-simulation/_index.md", "content/5-Workshop/5.4-S3-onprem/5.4.4-dns-simulation/_index.vi.md", "content/5-Workshop/5.3-S3-vpc/5.3.1-create-gwe/_index.md", "content/5-Workshop/5.3-S3-vpc/5.3.1-create-gwe/_index.vi.md", "content/5-Workshop/5.3-S3-vpc/5.3.2-test-gwe/_index.md", "content/5-Workshop/5.3-S3-vpc/5.3.2-test-gwe/_index.vi.md", "content/4-EventParticipated/4.1-Event1/_index.md", "content/4-EventParticipated/4.1-Event1/_index.vi.md", "content/4-EventParticipated/4.2-Event2/_index.md", "content/4-EventParticipated/4.2-Event2/_index.vi.md", "content/4-EventParticipated/4.3-Event3/_index.md", "content/4-EventParticipated/4.3-Event3/_index.vi.md", "content/4-EventParticipated/4.4-Event4/_index.md", "content/4-EventParticipated/4.4-Event4/_index.vi.md", "content/3-BlogsPosted/3.1-Blog1/_index.md", "content/3-BlogsPosted/3.1-Blog1/_index.vi.md", "content/3-BlogsPosted/3.2-Blog2/_index.md", "content/3-BlogsPosted/3.2-Blog2/_index.vi.md", "content/3-BlogsPosted/3.3-Blog3/_index.md", "content/3-BlogsPosted/3.3-Blog3/_index.vi.md", "content/1-Worklog/1.1-Week1/_index.md", "content/1-Worklog/1.1-Week1/_index.vi.md", "content/1-Worklog/1.10-Week10/_index.md", "content/1-Worklog/1.10-Week10/_index.vi.md", "content/1-Worklog/1.11-Week11/_index.md", "content/1-Worklog/1.11-Week11/_index.vi.md", "content/1-Worklog/1.2-Week2/_index.md", "content/1-Worklog/1.2-Week2/_index.vi.md", "content/1-Worklog/1.3-Week3/_index.md", "content/1-Worklog/1.3-Week3/_index.vi.md", "content/1-Worklog/1.4-Week4/_index.md", "content/1-Worklog/1.4-Week4/_index.vi.md", "content/1-Worklog/1.5-Week5/_index.md", "content/1-Worklog/1.5-Week5/_index.vi.md", "content/1-Worklog/1.6-Week6/_index.md", "content/1-Worklog/1.6-Week6/_index.vi.md", "content/1-Worklog/1.7-Week7/_index.md", "content/1-Worklog/1.7-Week7/_index.vi.md", "content/1-Worklog/1.8-Week8/_index.md", "content/1-Worklog/1.8-Week8/_index.vi.md", "content/1-Worklog/1.9-Week9/_index.md", "content/1-Worklog/1.9-Week9/_index.vi.md"];
 function parseReportMarkdown(text) {
  const front = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
  if (!front) throw new Error('Missing Markdown frontmatter');
@@ -23,7 +23,7 @@ function assembleReport(documents) {
   target[m.report_language]=m.report_fields;
   if(m.report_current_week!==undefined)data.currentWeek=m.report_current_week;
  }
- if(Object.keys(data).length!==9||data.worklogs.length!==12)throw new Error('Incomplete repository report');
+ if(Object.keys(data).length!==9||data.worklogs.length!==11)throw new Error('Incomplete repository report');
  return data;
 }
 const app={data:null,currentLang:localStorage.getItem('fcaj_report_lang')==='en'?'en':'vi',currentRoute:location.hash.replace(/^#\//,'')||'thong-tin',
@@ -32,7 +32,7 @@ function navigateTo(route){app.currentRoute=route.replace(/^#\//,'')||'thong-tin
 window.addEventListener('hashchange',()=>navigateTo(location.hash));
 let repositoryDocuments=[];
 const reportReady=Promise.all(reportPaths.map(async path=>{
- const response=await fetch(path);if(!response.ok)throw new Error(`${path}: HTTP ${response.status}`);
+ const response=await fetch(path, { cache: 'no-cache' });if(!response.ok)throw new Error(`${path}: HTTP ${response.status}`);
  return {path,...parseReportMarkdown(await response.text())};
 })).then(documents=>{app.data=assembleReport(documents);repositoryDocuments=documents;return documents;});
 const SELF_EVAL_CRITERIA = {
@@ -177,9 +177,9 @@ function getOrderedRoutesList() {
   const isVi = app.currentLang === 'vi';
   const list = [
     { route: 'thong-tin', title: isVi ? 'Báo cáo thực tập (Thông tin sinh viên)' : 'Internship Report (Student Info)' },
-    { route: 'worklog', title: isVi ? '1. Nhật ký công việc (Tổng quan 12 tuần)' : '1. Worklog (12-Week Overview)' }
+    { route: 'worklog', title: isVi ? '1. Nhật ký công việc (Tổng quan 11 tuần)' : '1. Worklog (11-Week Overview)' }
   ];
-  for (let w = 1; w <= 12; w++) {
+  for (let w = 1; w <= (app.data.worklogs || []).length; w++) {
     list.push({
       route: `worklog/week-${w}`,
       title: isVi ? `1.${w}. Worklog Tuần ${w}` : `1.${w}. Week ${w} Worklog`
@@ -208,6 +208,9 @@ function formatTextToParagraphsOrList(rawText, emptyHtml) {
   if (!rawText || !rawText.trim()) {
     return emptyHtml;
   }
+  const inlineFmt = s => escapeHtml(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
   const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
   let html = '';
   let inList = false;
@@ -219,28 +222,59 @@ function formatTextToParagraphsOrList(rawText, emptyHtml) {
         inList = true;
       }
       const clean = line.replace(/^[-•*]\s*/, '');
-      html += `<li>${escapeHtml(clean)}</li>`;
+      html += `<li>${inlineFmt(clean)}</li>`;
     } else {
       if (inList) {
         html += '</ul>';
         inList = false;
       }
-      html += `<p style="margin-bottom: 8px; font-weight: 600;">${escapeHtml(line)}</p>`;
+      const isHeadingLine = (/^\d+\.\s+/.test(line) && line.length <= 120) || (line.endsWith(':') && line.length <= 100);
+      html += isHeadingLine
+        ? `<p class="fc-prose-subhead">${inlineFmt(line)}</p>`
+        : `<p class="fc-prose-body">${inlineFmt(line)}</p>`;
     }
   });
   if (inList) html += '</ul>';
   return html;
 }
 
-function formatRefCell(refStr) {
-  if (!refStr || !refStr.trim()) return '<span class="text-muted">—</span>';
-  const lines = refStr.split('\n').map(s => s.trim()).filter(Boolean);
-  return lines.map(line => {
-    if (/^https?:\/\//i.test(line)) {
-      return `<div><a href="${escapeHtml(line)}" target="_blank" rel="noopener" style="color:#2563EB;font-weight:700;text-decoration:none;">🔗 ${escapeHtml(line)}</a></div>`;
+function renderInlineRef(text) {
+  const safeHttpUrl = raw => {
+    try {
+      const url = new URL(raw);
+      return ['http:', 'https:'].includes(url.protocol) ? escapeHtml(url.href) : '';
+    } catch {
+      return '';
     }
-    return `<div><span style="color:#D97706;font-weight:700;">📄 ${escapeHtml(line)}</span></div>`;
-  }).join('');
+  };
+  const parts = [];
+  let lastIndex = 0;
+  const regex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s;,)]+)/g;
+  let match;
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(escapeHtml(text.slice(lastIndex, match.index)));
+    }
+    const rawUrl = match[2] || match[3];
+    const label = match[1] || match[3];
+    const href = safeHttpUrl(rawUrl);
+    if (href) {
+      parts.push(`<a href="${href}" target="_blank" rel="noopener noreferrer" style="font-weight:600;">${escapeHtml(label)}</a>`);
+    } else {
+      parts.push(escapeHtml(match[0]));
+    }
+    lastIndex = regex.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    parts.push(escapeHtml(text.slice(lastIndex)));
+  }
+  return parts.join('');
+}
+
+function formatRefCell(refStr) {
+  if (!refStr || !refStr.trim()) return '';
+  const lines = refStr.split(/\r?\n|;\s*/).map(s => s.trim()).filter(Boolean);
+  return lines.map(line => `<div><span>${renderInlineRef(line)}</span></div>`).join('');
 }
 
 const repositoryBlogLoads = new Map();
@@ -248,7 +282,7 @@ function loadRepositoryBlog(num, lang = app.currentLang) {
   const key = `${num}:${lang}`;
   const path = `content/3-BlogsPosted/3.${num}-Blog${num}/${lang === 'en' ? '_index.md' : '_index.vi.md'}`;
   if (!repositoryBlogLoads.has(key)) {
-    repositoryBlogLoads.set(key, fetch(path).then(response => {
+    repositoryBlogLoads.set(key, fetch(path, { cache: 'no-cache' }).then(response => {
       if (!response.ok) throw new Error(`Article HTTP ${response.status}`);
       return response.text();
     }).then(text => ({ path, body: text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim() })).catch(error => {

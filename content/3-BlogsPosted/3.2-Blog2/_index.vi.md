@@ -82,3 +82,7 @@ Kết hợp CloudTrail với **IAM** (kiểm soát quyền) và **GuardDuty** (p
 ### Sơ đồ kiến trúc
 
 ![Sơ đồ kiến trúc](images/cloudtrail-architecture.png)
+
+### Minh chứng đăng tải trên AWS Study Group VN
+
+![Minh chứng đăng tải bài viết AWS CloudTrail trên AWS Study Group VN](images/cloudtrail-aws-study-group-post.jpg)

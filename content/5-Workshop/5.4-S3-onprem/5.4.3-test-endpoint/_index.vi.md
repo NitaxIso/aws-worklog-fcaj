@@ -1,10 +1,9 @@
 ---
-title: "Bước 5.4.3 - Kiểm thử hoạt động tích hợp"
-date: 2026-09-14
+title: "Cấu hình ALB, AWS WAF & CloudFront HTTPS"
+date: 2026-11-27
 weight: 3
 chapter: false
-pre: " <b> 5.4.3. </b> "
+pre: " <b> 5.4.3 </b> "
 ---
 
-> 📌 **Trạng thái mục 5.4.3. (Bước 5.4.3 - Kiểm thử hoạt động tích hợp):** Hiện đang để trống.
-> **Dự định thực hiện:** Dự định trình bày kết quả chạy thử nghiệm và kiểm tra kết nối tại bước 5.4.3.
+Đã cấu hình Target Group `medimind-tg` (`1 Healthy`), ALB `medimind-alb`, AWS WAF `medimind-edge-waf` (4 luật) và CloudFront `E3FNAGSNUILKRW` (`https://d2typ9pphzk4as.cloudfront.net`). Xem Ảnh 12–14 tại [5.4](../).

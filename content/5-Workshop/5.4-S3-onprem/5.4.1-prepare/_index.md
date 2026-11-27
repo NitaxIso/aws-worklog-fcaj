@@ -1,10 +1,9 @@
 ---
-title: "Step 5.4.1 - Prepare Integration Environment"
-date: 2026-09-14
+title: "Build Docker Image & Push to Amazon ECR"
+date: 2026-11-27
 weight: 1
 chapter: false
-pre: " <b> 5.4.1. </b> "
+pre: " <b> 5.4.1 </b> "
 ---
 
-> 📌 **Status for 5.4.1. (Step 5.4.1 - Prepare Integration Environment):** Currently left empty.
-> **Planned Content:** Planned to document step 5.4.1 environment preparation.
+Created Amazon ECR `medimind-clinical-ai` (`scanOnPush=true`) and built `v1.0.0` (`333.87 MB`) from `main` via AWS CodeBuild. See details and Figure 09 in [5.4](../).

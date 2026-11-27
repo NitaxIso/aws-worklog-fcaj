@@ -1,32 +1,45 @@
 ---
 report_key: "worklogs"
 report_language: "vi"
-report_fields: {"objectives":"","achievements":"","tasks":[]}
+report_fields: {"objectives":"- Siết chặt bảo mật xác thực (Security Hardening): Vá bộ lỗ hổng bảo mật (VULN-01..05 và 12 lỗi logic backend–frontend), khóa endpoint Google cũ và bắt buộc xác thực OTP hợp lệ trước khi kích hoạt tài khoản.\n- Lõi Đa Mô Hình AI & Vision OCR: Xây dựng Multi-Provider AI Gateway (OpenRouter :free, Groq LLM openai/gpt-oss-120b/20b với Multi-Bucket TPM Fallback) và tách riêng luồng Vision AI OCR (gemma-4-31b, ling-3.2-flash).\n- Chuẩn bị triển khai & Giám sát môi trường lab: Rà soát điều kiện đóng gói ứng dụng MediMind Medical AI, thực hành theo dõi logs/chỉ số trên CloudWatch và rà soát chi phí ở môi trường lab.\n- Đồng bộ 3 bài Blog & Worklog: Rà soát tiêu đề, nội dung, sơ đồ, liên kết ba bài blog (GuardDuty, CloudTrail, Notify) và đối chiếu thời điểm hoàn thành với Worklog.","achievements":"1. Security Hardening & Lõi Đa Mô Hình AI cho MediMind Medical AI:\n- Bảo mật xác thực: Vá thành công VULN-01..05 cùng 12 lỗi logic backend–frontend, khóa endpoint Google cũ, siết chặt luồng OTP và xây dựng công cụ update_db.py cùng script dọn DB phục vụ kiểm thử.\n- Multi-Provider AI Gateway & OCR: Phủ OpenRouter (:free models) qua 5 phân khu AI, nâng cấp suy luận chính với Groq LLM (Multi-Bucket TPM Fallback, Groq AI Ranking) và tách luồng Vision AI OCR chuyên biệt (gemma-4-31b, ling-3.2-flash).\n\n2. Kiểm thử cục bộ, Giám sát Lab & Tài liệu triển khai:\n- Kiểm thử kịch bản lỗi: Kiểm tra dữ liệu hợp lệ, dữ liệu thiếu, lỗi kết nối và khắc phục các lỗi ưu tiên trước giai đoạn đóng gói.\n- Vận hành & Dọn dẹp: Thực hành theo dõi logs/chỉ số CloudWatch trong môi trường lab, rà soát chi phí dự kiến và cập nhật tài liệu triển khai/dọn dẹp tài nguyên.\n\n3. Rà soát & Đồng bộ 3 bài Blog với Worklog:\n- Kiểm tra đủ 3 bài: Rà soát đầy đủ ba bài blog: Amazon GuardDuty, AWS CloudTrail và AWS End User Messaging Notify.\n- Đồng bộ thông tin: Đối chiếu tiêu đề, sơ đồ, nguồn tham khảo và tiến độ giữa Worklog với mục BlogsPosted.\n\n4. Chuyển tiếp kế hoạch tuần tiếp theo:\n- Định hướng Tuần 11: Kế hoạch — Họp phản biện & thống nhất kiến trúc hệ thống AWS của nhóm FCAJ, bổ sung Security Hardening & Regression Tests và hoàn thiện sơ đồ triển khai MediMind Medical AI.","tasks":[{"day":"2","desc":"- Rà soát các điều kiện chuẩn bị môi trường kiểm thử cục bộ và đóng gói ứng dụng MediMind Medical AI.\n- Chuẩn bị cấu hình môi trường, gói ứng dụng và kết nối đến các tài nguyên cần sử dụng.","start":"2026-11-16","end":"2026-11-16","ref":"[Highly Available Web Applications](https://000101.awsfcaj.com/); [Deployment with AWS SAM](https://000080.awsfcaj.com/)"},{"day":"3","desc":"- Siết chặt bảo mật xác thực (Security Hardening): Vá bộ lỗ hổng bảo mật (VULN-01..05 và 12 lỗi logic backend–frontend); khóa endpoint Google cũ, bắt buộc xác thực OTP hợp lệ trước khi kích hoạt tài khoản; viết tiện ích CLI update_db.py và script dọn DB phục vụ kiểm thử.\n- Tích hợp OpenRouter API (:free models): Phủ OpenRouter qua cả 5 phân khu AI để chạy ổn định và tối ưu chi phí vận hành.","start":"2026-11-17","end":"2026-11-17","ref":""},{"day":"4","desc":"- Kiểm tra các kịch bản dữ liệu hợp lệ, dữ liệu thiếu và lỗi kết nối trên môi trường kiểm thử.\n- Rà soát tiêu đề, nội dung, sơ đồ và liên kết của ba bài blog trong BlogsPosted.\n- Xây dựng Lõi Đa Mô Hình AI (Multi-Provider AI Gateway): Nâng cấp bộ suy luận chính bằng Groq LLM (openai/gpt-oss-120b, openai/gpt-oss-20b), xử lý trường reasoning và cơ chế Multi-Bucket TPM Fallback chống nghẽn Rate Limit cho ChatBOT; kích hoạt Groq AI Ranking cho Dinh dưỡng trị liệu.","start":"2026-11-18","end":"2026-11-18","ref":""},{"day":"5","desc":"- Thực hành kiểm tra logs và chỉ số vận hành trên CloudWatch trong môi trường lab; bổ sung cảnh báo phù hợp.\n- Rà soát quyền truy cập, các tài nguyên lab không cần thiết và chi phí dự kiến.\n- Tách riêng luồng Vision AI cho OCR: Định tuyến tác vụ đọc ảnh đơn thuốc sang OpenRouter Vision models (gemma-4-31b, ling-3.2-flash) và dùng Groq chuẩn hóa văn bản đầu ra.","start":"2026-11-19","end":"2026-11-19","ref":"[CloudWatch](https://000008.awsfcaj.com/); [CloudWatch Advanced](https://000036.awsfcaj.com/); [Cost and Usage Management](https://000064.awsfcaj.com/)"},{"day":"6","desc":"- Sửa các lỗi ưu tiên; cập nhật tài liệu kiến trúc, hướng dẫn triển khai và quy trình dọn dẹp tài nguyên.\n- Đối chiếu Worklog với BlogsPosted, bổ sung ngày hoàn thành và minh chứng thực tế.","start":"2026-11-20","end":"2026-11-20","ref":""}]}
 report_index: 9
 report_shared: {"weekNum":10}
 title: "Worklog Tuần 10"
-date: 2026-09-14
+date: 2026-11-16
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-> 📌 **Trạng thái mục 1.10 (Worklog Tuần 10):** Hiện đang để trống nội dung vì chưa tới/chưa đăng tải nhật ký của Tuần 10.
-> **Dự định thực hiện trong Tuần 10:** Triển khai giai đoạn 2 của dự án (Phát triển tầng ứng dụng, tự động hóa CI/CD pipeline và biên soạn tài liệu hướng dẫn bài thực hành Workshop).
-
 ### Mục tiêu tuần 10:
 
-* *(Đang để trống — Dự định cập nhật danh sách các mục tiêu kiến thức và kỹ năng thực hành của Tuần 10 tại đây)*
+* **Siết chặt bảo mật xác thực (Security Hardening):** Vá bộ lỗ hổng bảo mật (`VULN-01..05` và 12 lỗi logic backend–frontend), khóa endpoint Google cũ và bắt buộc xác thực OTP hợp lệ trước khi kích hoạt tài khoản.
+* **Lõi Đa Mô Hình AI & Vision OCR:** Xây dựng Multi-Provider AI Gateway (OpenRouter `:free`, Groq LLM `openai/gpt-oss-120b`/`20b` với Multi-Bucket TPM Fallback) và tách riêng luồng Vision AI OCR (`gemma-4-31b`, `ling-3.2-flash`).
+* **Chuẩn bị triển khai & Giám sát môi trường lab:** Rà soát điều kiện đóng gói ứng dụng MediMind Medical AI, thực hành theo dõi logs/chỉ số trên CloudWatch và rà soát chi phí ở môi trường lab.
+* **Đồng bộ 3 bài Blog & Worklog:** Rà soát tiêu đề, nội dung, sơ đồ, liên kết ba bài blog (GuardDuty, CloudTrail, Notify) và đối chiếu thời điểm hoàn thành với Worklog.
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | *(Dự định cập nhật công việc Thứ 2 của Tuần 10)* | — | — | — |
-| 3 | *(Dự định cập nhật công việc Thứ 3 của Tuần 10)* | — | — | — |
-| 4 | *(Dự định cập nhật công việc Thứ 4 của Tuần 10)* | — | — | — |
-| 5 | *(Dự định cập nhật công việc Thứ 5 của Tuần 10)* | — | — | — |
-| 6 | *(Dự định cập nhật công việc Thứ 6 của Tuần 10)* | — | — | — |
+| 2 | - Rà soát các điều kiện chuẩn bị môi trường kiểm thử cục bộ và đóng gói ứng dụng MediMind Medical AI.<br>- Chuẩn bị cấu hình môi trường, gói ứng dụng và kết nối đến các tài nguyên cần sử dụng. | 16/11/2026 | 16/11/2026 | [Highly Available Web Applications](https://000101.awsfcaj.com/); [Deployment with AWS SAM](https://000080.awsfcaj.com/) |
+| 3 | - Siết chặt bảo mật xác thực (Security Hardening): Vá bộ lỗ hổng bảo mật (VULN-01..05 và 12 lỗi logic backend–frontend); khóa endpoint Google cũ, bắt buộc xác thực OTP hợp lệ trước khi kích hoạt tài khoản; viết tiện ích CLI update_db.py và script dọn DB phục vụ kiểm thử.<br>- Tích hợp OpenRouter API (:free models): Phủ OpenRouter qua cả 5 phân khu AI để chạy ổn định và tối ưu chi phí vận hành. | 17/11/2026 | 17/11/2026 |  |
+| 4 | - Kiểm tra các kịch bản dữ liệu hợp lệ, dữ liệu thiếu và lỗi kết nối trên môi trường kiểm thử.<br>- Rà soát tiêu đề, nội dung, sơ đồ và liên kết của ba bài blog trong BlogsPosted.<br>- Xây dựng Lõi Đa Mô Hình AI (Multi-Provider AI Gateway): Nâng cấp bộ suy luận chính bằng Groq LLM (openai/gpt-oss-120b, openai/gpt-oss-20b), xử lý trường reasoning và cơ chế Multi-Bucket TPM Fallback chống nghẽn Rate Limit cho ChatBOT; kích hoạt Groq AI Ranking cho Dinh dưỡng trị liệu. | 18/11/2026 | 18/11/2026 |  |
+| 5 | - Thực hành kiểm tra logs và chỉ số vận hành trên CloudWatch trong môi trường lab; bổ sung cảnh báo phù hợp.<br>- Rà soát quyền truy cập, các tài nguyên lab không cần thiết và chi phí dự kiến.<br>- Tách riêng luồng Vision AI cho OCR: Định tuyến tác vụ đọc ảnh đơn thuốc sang OpenRouter Vision models (gemma-4-31b, ling-3.2-flash) và dùng Groq chuẩn hóa văn bản đầu ra. | 19/11/2026 | 19/11/2026 | [CloudWatch](https://000008.awsfcaj.com/); [CloudWatch Advanced](https://000036.awsfcaj.com/); [Cost and Usage Management](https://000064.awsfcaj.com/) |
+| 6 | - Sửa các lỗi ưu tiên; cập nhật tài liệu kiến trúc, hướng dẫn triển khai và quy trình dọn dẹp tài nguyên.<br>- Đối chiếu Worklog với BlogsPosted, bổ sung ngày hoàn thành và minh chứng thực tế. | 20/11/2026 | 20/11/2026 |  |
 
 ### Kết quả đạt được tuần 10:
 
-* *(Đang để trống — Dự định tổng kết các kiến thức đã nắm vững, bài Lab hoàn thành và đánh giá tiến độ Tuần 10 tại đây)*
+* **1. Security Hardening & Lõi Đa Mô Hình AI cho MediMind Medical AI:**
+  * **Bảo mật xác thực:** Vá thành công `VULN-01..05` cùng 12 lỗi logic backend–frontend, khóa endpoint Google cũ, siết chặt luồng OTP và xây dựng công cụ `update_db.py` cùng script dọn DB phục vụ kiểm thử.
+  * **Multi-Provider AI Gateway & OCR:** Phủ OpenRouter (`:free` models) qua 5 phân khu AI, nâng cấp suy luận chính với Groq LLM (Multi-Bucket TPM Fallback, Groq AI Ranking) và tách luồng Vision AI OCR chuyên biệt (`gemma-4-31b`, `ling-3.2-flash`).
+
+* **2. Kiểm thử cục bộ, Giám sát Lab & Tài liệu triển khai:**
+  * **Kiểm thử kịch bản lỗi:** Kiểm tra dữ liệu hợp lệ, dữ liệu thiếu, lỗi kết nối và khắc phục các lỗi ưu tiên trước giai đoạn đóng gói.
+  * **Vận hành & Dọn dẹp:** Thực hành theo dõi logs/chỉ số CloudWatch trong môi trường lab, rà soát chi phí dự kiến và cập nhật tài liệu triển khai/dọn dẹp tài nguyên.
+
+* **3. Rà soát & Đồng bộ 3 bài Blog với Worklog:**
+  * **Kiểm tra đủ 3 bài:** Rà soát đầy đủ ba bài blog: Amazon GuardDuty, AWS CloudTrail và AWS End User Messaging Notify.
+  * **Đồng bộ thông tin:** Đối chiếu tiêu đề, sơ đồ, nguồn tham khảo và tiến độ giữa Worklog với mục BlogsPosted.
+
+* **4. Chuyển tiếp kế hoạch tuần tiếp theo:**
+  * **Định hướng Tuần 11:** Kế hoạch — Họp phản biện & thống nhất kiến trúc hệ thống AWS của nhóm FCAJ, bổ sung Security Hardening & Regression Tests và hoàn thiện sơ đồ triển khai MediMind Medical AI.

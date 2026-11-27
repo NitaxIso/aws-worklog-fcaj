@@ -1,17 +1,17 @@
 ---
 report_key: "blogEntries"
 report_language: "vi"
-report_fields: {"title":"1AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza","summary":"Tóm tắt: AWS End User Messaging Notify hỗ trợ OTP qua SMS/Voice với danh tính gửi được quản lý tại các thị trường hỗ trợ; bài viết đề cập SMS Protect, giới hạn tốc độ, thời hạn OTP và yêu cầu tuân thủ.","content":""}
+report_fields: {"title":"AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza","summary":"Tóm tắt: AWS End User Messaging Notify hỗ trợ OTP qua SMS/Voice với danh tính gửi được quản lý tại các thị trường hỗ trợ; bài viết đề cập SMS Protect, giới hạn tốc độ, thời hạn OTP và yêu cầu tuân thủ.","content":""}
 report_index: 2
 report_shared: {"num":3}
-title: "1AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG"
+title: "AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG"
 date: ""
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# 1AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG
+# AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG
 
 Khi xây dựng ứng dụng, gửi mã OTP là một trong những cách phổ biến nhất để xác minh người dùng. Tuy nhiên, nếu triển khai SMS theo cách truyền thống trên AWS, bạn có thể phải đăng ký số điện thoại, cấu hình sender ID và hoàn tất các thủ tục với nhà mạng. Tùy quốc gia, quá trình này có thể kéo dài từ vài ngày đến nhiều tuần.
 
@@ -100,3 +100,7 @@ Tuy nhiên, trước khi đưa vào production, doanh nghiệp vẫn cần đán
 ### Sơ đồ kiến trúc
 
 ![Sơ đồ kiến trúc](images/notify-otp-architecture.png)
+
+### Minh chứng đăng tải trên AWS Study Group VN
+
+![Minh chứng đăng tải bài viết AWS End User Messaging Notify trên AWS Study Group VN](images/notify-aws-study-group-post.jpg)

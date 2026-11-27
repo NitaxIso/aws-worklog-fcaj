@@ -79,3 +79,7 @@ Amazon GuardDuty addresses the bottleneck in big-data analysis by applying Machi
 ### Architecture diagram
 
 ![Architecture diagram](images/guardduty-architecture.png)
+
+### Publication evidence on AWS Study Group VN
+
+![Publication evidence of Amazon GuardDuty article on AWS Study Group VN](images/guardduty-aws-study-group-post.jpg)

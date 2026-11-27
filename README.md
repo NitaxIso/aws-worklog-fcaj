@@ -14,7 +14,7 @@
 
 ## 📖 1. Giới thiệu (Overview)
 
-**AWS Worklog FCAJ** là nơi trình bày báo cáo thực tập của **Lê Công Luyến** trong chương trình **AWS First Cloud AI Journey**: nhật ký 12 tuần, đề xuất dự án, bài viết kỹ thuật, hoạt động cộng đồng, workshop, tự đánh giá và phản hồi.
+**AWS Worklog FCAJ** là nơi trình bày báo cáo thực tập của **Lê Công Luyến** trong chương trình **AWS First Cloud AI Journey**: nhật ký 11 tuần, đề xuất dự án, bài viết kỹ thuật, hoạt động cộng đồng, workshop, tự đánh giá và phản hồi.
 
 Website được xuất bản trên **GitHub Pages**. Người đọc không cần cài đặt công cụ hay chạy localhost. Tắt máy phát triển hoặc dừng server local **không làm ngừng website online**; website còn phục vụ khi repository và cấu hình GitHub Pages vẫn khả dụng.
 
@@ -32,10 +32,10 @@ Phần `#/events` là tuyến điều hướng phía trình duyệt, cho phép m
 - 🌐 **Bilingual Experience**
   - Chuyển đổi nội dung **Việt–Anh**, gồm toàn văn ba bài blog.
 - 📚 **Learning Portfolio**
-  - Nhật ký **12 tuần**, proposal, blog, sự kiện và workshop trong cùng một giao diện.
+  - Nhật ký **11 tuần**, proposal, blog, sự kiện và workshop trong cùng một giao diện.
   - Hoạt động dự định được ghi rõ trạng thái, không đánh đồng với kết quả đã hoàn thành.
 - 🖼️ **Reading Experience**
-  - Bài viết kèm sơ đồ, trình xem ảnh, giao diện responsive và lựa chọn giao diện sáng/tối.
+  - Bài viết kèm sơ đồ, trình xem ảnh, và giao diện responsive.
 - 🗂️ **Repository-driven Content**
   - Nội dung lấy từ **Markdown trong repository**, không phụ thuộc dữ liệu báo cáo lưu trong trình duyệt.
   - Website chỉ đọc; có xuất dữ liệu báo cáo, không có trình biên tập hay API ghi nội dung.
@@ -51,7 +51,7 @@ Phần `#/events` là tuyến điều hướng phía trình duyệt, cho phép m
 ├── index.html                   # Điểm vào website
 ├── README.md                    # Giới thiệu và hướng dẫn
 ├── content/                     # Nội dung Việt–Anh và hình ảnh
-│   ├── 1-Worklog/               # Nhật ký 12 tuần
+│   ├── 1-Worklog/               # Nhật ký 11 tuần
 │   ├── 2-Proposal/              # Đề xuất dự án
 │   ├── 3-BlogsPosted/           # Ba bài viết kỹ thuật
 │   ├── 4-EventParticipated/     # Sự kiện và minh chứng
@@ -62,7 +62,7 @@ Phần `#/events` là tuyến điều hướng phía trình duyệt, cho phép m
 │   ├── report-runtime.js       # Manifest và xử lý nội dung
 │   ├── fcaj-port.js            # Giao diện và điều hướng
 │   ├── css/fcaj-port.css       # Responsive và theme
-│   └── ui-fcaj/hero.jpg        # Ảnh trang tổng quan
+│   └── ui-fcaj/aws-fcaj-logo.png        # Ảnh trang tổng quan
 ├── checks/                      # Kiểm tra bằng Node.js và Python
 └── .github/workflows/           # Triển khai GitHub Pages
 ```
@@ -80,13 +80,90 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 | Proposal | `content/2-Proposal/` | Đề xuất dự án |
 | Blog | `content/3-BlogsPosted/` | Bài viết, tham khảo và sơ đồ |
 | Events | `content/4-EventParticipated/` | Nội dung và minh chứng sự kiện |
-| Workshop | `content/5-Workshop/` | Các bước hướng dẫn thực hành |
+| Workshop | `content/5-Workshop/` | Các bước triển khai thực tế MediMind Clinical AI trên AWS (`5.1–5.4` hoàn thành; `5.5–5.6` để trống) |
 | Evaluation | `content/6-Self-evaluation/` | Tự đánh giá |
 | Feedback | `content/7-Feedback/` | Phản hồi chương trình |
 
-- Dùng **`_index.vi.md`** cho tiếng Việt và **`_index.md`** cho tiếng Anh trong cùng thư mục.
-- Giữ dấu phân cách frontmatter. Giá trị của các trường **`report_*` là JSON trên một dòng**, không phải YAML tùy ý.
-- Khi sửa tiêu đề, tóm tắt hoặc dữ liệu xuất hiện ở cả hai nơi, cập nhật đồng bộ metadata và thân bài; giữ nguyên ID và thứ tự không liên quan.
-- Khi thêm tài liệu, bổ sung đường dẫn tương ứng vào `reportPaths` trong `static/report-runtime.js`; mục mới có thể cần cập nhật router và danh sách hiển thị.
-- Giữ đường dẫn ảnh hợp lệ. Các liên kết tài liệu nguồn vẫn được giữ trong Markdown để đối chiếu, nhưng ẩn khỏi giao diện bài viết.
-- Workshop dùng tên thư mục đã chuẩn hóa: `5.2-Prerequisite` và `5.4.2-create-interface-endpoint`; không đổi lại các tên viết sai trước đây.
+---
+
+## 🛠️ 5. Workshop Thực hành — Triển khai MediMind Clinical AI trên AWS (`ap-southeast-1`)
+
+- **Trang Workshop chi tiết trên Web:** https://nitaxiso.github.io/aws-worklog-fcaj/#/workshop
+- **Ứng dụng MediMind Clinical AI đang chạy Live HTTPS:** https://d2typ9pphzk4as.cloudfront.net
+- **Kho mã nguồn triển khai (`main`):** https://github.com/khiemdong2005/chatbot_medical
+
+### Lộ trình thực hành theo từng bước (`5.1` → `5.6`)
+
+| Chương | Các bước thực hiện | Trạng thái |
+| :--- | :--- | :---: |
+| **5.1. Tổng quan & Kiến trúc** | Bài toán lâm sàng, 5 phân hệ MediMind, kiến trúc AWS VPC 3 tầng (`10.0.0.0/16`) & dự toán chi phí (`~$16.86/tháng`) | ✅ Hoàn thành |
+| **5.2. Các bước chuẩn bị** | Chọn Region `ap-southeast-1`, xác thực AWS CLI trên CloudShell & chuẩn bị nhánh `main` + khóa API | ✅ Hoàn thành |
+| **5.3. Hạ tầng AWS 3 Tầng** | 7 bước tuần tự: VPC & 6 Subnets → IGW/NAT/Route Tables → 3 SG lồng nhau → IAM Role → RDS PostgreSQL 16.16 → S3 Backup → 3 Secrets Manager | ✅ Hoàn thành |
+| **5.4. Đóng gói & Triển khai** | 6 bước tuần tự: ECR & CodeBuild (`333.87 MB`) → Private EC2 + EBS `20 GB` → SSM Session Manager & Auto-RAG → ALB/TG (`1 Healthy`) → AWS WAF (4 luật) → CloudFront HTTPS | ✅ Hoàn thành |
+| **5.5. Kiểm thử & Đánh giá** | Kiểm thử thực tế trên giao diện web & đánh giá chất lượng | ⏳ Chưa thực hiện *(để trống)* |
+| **5.6. Dọn dẹp tài nguyên** | Xóa sạch tài nguyên AWS sau khi hoàn tất demo/nghiệm thu | ⏳ Chưa thực hiện *(để trống)* |
+
+---
+
+### 5.1. Tổng quan Kiến trúc AWS 3 Tầng (`ap-southeast-1`)
+
+Toàn bộ hệ thống cô lập theo 3 tầng mạng (`Public` → `Private App` → `Private DB`), bảo vệ lớp biên bằng **AWS WAF** và phân phối HTTPS qua **Amazon CloudFront**:
+
+![Hình 00 — Kiến trúc AWS VPC 3 tầng MediMind Clinical AI](static/images/5-Workshop/5.1-Workshop-overview/medimind-aws-architecture.png)
+
+### 5.2. Chuẩn bị Region & Xác thực CloudShell
+
+1. **Bước 5.2.1:** Chọn khu vực **Asia Pacific (Singapore) `ap-southeast-1`** trên AWS Console.
+2. **Bước 5.2.2:** Mở **AWS CloudShell** chạy `aws sts get-caller-identity` xác nhận tài khoản & Region.
+
+| Bước 5.2.1 — Chọn Region `ap-southeast-1` | Bước 5.2.2 — Xác thực AWS CLI trên CloudShell |
+| :---: | :---: |
+| ![Chọn Region ap-southeast-1](static/images/5-Workshop/5.2-Prerequisite/01-region.png) | ![AWS CLI Identity](static/images/5-Workshop/5.2-Prerequisite/02-aws-identity.png) |
+
+### 5.3. Khởi tạo Hạ tầng AWS 3 Tầng (7 Bước tuần tự)
+
+1. **Bước 5.3.1 – 5.3.2:** Khởi tạo `medimind-vpc` (`10.0.0.0/16`), **6 Subnets** (`Public`, `Private App`, `Private DB` qua `1a`/`1b`), `medimind-igw`, `medimind-nat-gw` và **3 Route Tables**.
+2. **Bước 5.3.3:** Tạo **3 Security Groups lồng nhau** (`sg-medimind-alb` → `sg-medimind-ec2 :8000` không mở SSH 22 → `sg-medimind-rds :5432`).
+3. **Bước 5.3.4:** Tạo **IAM Role `medimind-ec2-role`** theo nguyên tắc đặc quyền tối thiểu (`SSM`, `ECR ReadOnly`, inline `MediMindRuntimeAccess`).
+4. **Bước 5.3.5:** Khởi tạo **Amazon RDS PostgreSQL 16.16** (`medimind-pg-db`, `db.t4g.micro`, `20 GiB gp3` mã hóa KMS, `Public access: No`).
+5. **Bước 5.3.6:** Tạo **Amazon S3 Backup Bucket** bật Block Public Access, Versioning & Lifecycle (`30d Standard-IA` → `90d Glacier`).
+6. **Bước 5.3.7:** Khởi tạo **3 nhóm AWS Secrets Manager** (`medimind/app-db`, `medimind/auth-otp`, `medimind/ai-providers`).
+
+| Bước 5.3.1–5.3.2 — VPC Resource Map (6 Subnets, 3 RT) | Bước 5.3.3 — 3 Security Groups lồng nhau |
+| :---: | :---: |
+| ![VPC Resource Map](static/images/5-Workshop/5.3-AWS-Infrastructure/03-vpc-resource-map.png) | ![3 Security Groups](static/images/5-Workshop/5.3-AWS-Infrastructure/04-security-groups.png) |
+
+| Bước 5.3.3 — Inbound `sg-medimind-ec2` (chỉ `:8000` từ ALB) | Bước 5.3.4 — IAM Role `medimind-ec2-role` (3 Policies) |
+| :---: | :---: |
+| ![Inbound EC2 SG](static/images/5-Workshop/5.3-AWS-Infrastructure/04b-sg-ec2-inbound.png) | ![IAM Role](static/images/5-Workshop/5.3-AWS-Infrastructure/05-iam-role.png) |
+
+| Bước 5.3.5 — Amazon RDS PostgreSQL 16.16 (`Available`) | Bước 5.3.6 — S3 Backup Bucket & Lifecycle |
+| :---: | :---: |
+| ![RDS Available](static/images/5-Workshop/5.3-AWS-Infrastructure/06-rds-available.png) | ![S3 Backup](static/images/5-Workshop/5.3-AWS-Infrastructure/07-s3-backup.png) |
+
+| Bước 5.3.7 — 3 nhóm AWS Secrets Manager (ẩn giá trị mật) |
+| :---: |
+| ![Secrets Manager](static/images/5-Workshop/5.3-AWS-Infrastructure/08-secrets-manager.png) |
+
+### 5.4. Đóng gói Container & Triển khai MediMind AI (6 Bước tuần tự)
+
+1. **Bước 5.4.1:** Tạo kho **Amazon ECR** `medimind-clinical-ai` & chạy **AWS CodeBuild** build từ nhánh `main` cho image `v1.0.0` (`333.87 MB`).
+2. **Bước 5.4.2:** Khởi tạo **Private EC2** (`medimind-app-server`, `t3.small`, `10.0.11.95`, không Public IP) + ổ **EBS `20 GB gp3`** mã hóa KMS.
+3. **Bước 5.4.3:** Kết nối **SSM Session Manager**, gắn EBS vào `/mnt/medimind-data`, nạp 3 Secrets vào `/etc/medimind.env` (`chmod 600`) và chạy Docker container tự nạp 364 tài liệu RAG (`/health` ok, `/ready` ready).
+4. **Bước 5.4.4:** Tạo **Target Group `medimind-tg`** (`1 Healthy`) & **ALB `medimind-alb`** (`Active` trên 2 AZ).
+5. **Bước 5.4.5:** Tạo **AWS WAF `medimind-edge-waf`** (`us-east-1`, 4 luật bảo vệ, loại trừ `SizeRestrictions_BODY` để tải ảnh OCR).
+6. **Bước 5.4.6:** Khởi tạo **CloudFront `E3FNAGSNUILKRW`** cấp HTTPS live tại **https://d2typ9pphzk4as.cloudfront.net** và đồng bộ Google OAuth/CORS.
+
+| Bước 5.4.1 — Amazon ECR `v1.0.0` (`333.87 MB`) | Bước 5.4.2 — Private EC2 `3/3 checks passed` |
+| :---: | :---: |
+| ![Amazon ECR](static/images/5-Workshop/5.4-Deploy-MediMind/09-ecr-scan.png) | ![EC2 Private Running](static/images/5-Workshop/5.4-Deploy-MediMind/10-ec2-ebs.png) |
+
+| Bước 5.4.3 — SSM Session Manager (EBS, Docker, Auto-RAG `/ready`) | Bước 5.4.4 — Target Group `1 Healthy` & ALB `Active` |
+| :---: | :---: |
+| ![SSM Health Ready](static/images/5-Workshop/5.4-Deploy-MediMind/11-ssm-health.png) | ![ALB TG Healthy](static/images/5-Workshop/5.4-Deploy-MediMind/12-alb-tg-healthy.png) |
+
+| Bước 5.4.5 — AWS WAF `medimind-edge-waf` (4 luật) | Bước 5.4.6 — CloudFront `E3FNAGSNUILKRW` HTTPS Live |
+| :---: | :---: |
+| ![AWS WAF 4 Rules](static/images/5-Workshop/5.4-Deploy-MediMind/13-waf-rules.png) | ![CloudFront Deployed](static/images/5-Workshop/5.4-Deploy-MediMind/14-cloudfront-route53.png) |
+
+> **Mục 5.5 (Kiểm thử & Đánh giá)** và **Mục 5.6 (Dọn dẹp tài nguyên)** hiện đang để trống để bổ sung sau khi hoàn tất buổi nghiệm thu & demo thực tế.

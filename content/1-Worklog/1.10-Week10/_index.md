@@ -1,31 +1,44 @@
 ---
 report_key: "worklogs"
 report_language: "en"
-report_fields: {"objectives":"","achievements":"","tasks":[]}
+report_fields: {"objectives":"- Authentication Security Hardening: Patch security vulnerabilities (VULN-01..05 and 12 backend–frontend logic bugs), lock legacy Google endpoints, and enforce valid OTP verification prior to account activation.\n- Multi-Provider AI Gateway & Vision OCR: Build a multi-provider AI core (OpenRouter :free, Groq LLMs openai/gpt-oss-120b/20b with Multi-Bucket TPM Fallback) and separate Vision AI OCR (gemma-4-31b, ling-3.2-flash).\n- Packaging Readiness & CloudWatch Lab Monitoring: Review local testing and packaging prerequisites for MediMind Medical AI, practice CloudWatch logs/metrics in lab environments, and audit expected costs.\n- Blog & Worklog Synchronization: Audit titles, content, diagrams, and links across all three blogs (GuardDuty, CloudTrail, Notify) and align completion records with the Worklog.","achievements":"1. Security Hardening & Multi-Provider AI Core for MediMind Medical AI:\n- Authentication Security: Patched VULN-01..05 and 12 backend–frontend logic defects, locked legacy Google endpoints, enforced OTP activation, and built update_db.py CLI plus DB cleanup scripts for testing.\n- Multi-Provider AI Gateway & OCR: Integrated OpenRouter (:free models) across all 5 AI modules, upgraded primary inference to Groq LLMs (Multi-Bucket TPM Fallback, Groq AI Ranking), and built a dedicated Vision AI OCR flow (gemma-4-31b, ling-3.2-flash).\n\n2. Local Verification, CloudWatch Lab Monitoring & Runbooks:\n- Scenario Verification: Tested valid/missing inputs and connection failures, resolving priority defects ahead of packaging.\n- Observability & Cleanup: Practiced CloudWatch log/metric monitoring in lab environments, audited expected costs, and updated deployment and resource cleanup instructions.\n\n3. Three-Blog Review & Worklog Synchronization:\n- Full Blog Audit: Reviewed all three technical blogs: Amazon GuardDuty, AWS CloudTrail, and AWS End User Messaging Notify.\n- Cross-Section Alignment: Synchronized titles, diagrams, citations, and timelines between Worklog and BlogsPosted.\n\n4. Next Week Plan:\n- Week 11 Focus: Planned — Hold FCAJ team AWS architecture review, add HTTP Security Hardening & Regression Tests, and finalize the AWS deployment diagram for MediMind Medical AI.","tasks":[{"day":"2","desc":"- Review local testing prerequisites and application packaging checklist for MediMind Medical AI.\n- Prepare environment configurations, build package, and connections to required resources.","start":"2026-11-16","end":"2026-11-16","ref":"[Highly Available Web Applications](https://000101.awsfcaj.com/); [Deployment with AWS SAM](https://000080.awsfcaj.com/)"},{"day":"3","desc":"- Authentication Security Hardening: Patched security vulnerabilities (VULN-01..05 and 12 backend–frontend logic bugs); locked legacy Google endpoints, enforced valid OTP verification prior to account activation; built the update_db.py CLI utility and DB cleanup scripts for testing.\n- OpenRouter API (:free models) Integration: Integrated OpenRouter across all 5 AI modules for stable execution and operating cost optimization.","start":"2026-11-17","end":"2026-11-17","ref":""},{"day":"4","desc":"- Test valid inputs, missing fields, and connection failure scenarios in the test environment.\n- Audit titles, body text, diagrams, and links across all three blogs in BlogsPosted.\n- Multi-Provider AI Gateway Core: Upgraded primary inference with Groq LLMs (openai/gpt-oss-120b, openai/gpt-oss-20b), handling reasoning fields and Multi-Bucket TPM Fallback against Rate Limits for the ChatBOT; enabled Groq AI Ranking for Clinical Nutrition.","start":"2026-11-18","end":"2026-11-18","ref":""},{"day":"5","desc":"- Practice inspecting CloudWatch logs and operational metrics in lab environments; add appropriate alarms.\n- Audit access permissions, unused lab resources, and expected cloud costs.\n- Dedicated Vision AI OCR Pipeline: Routed prescription image reading to OpenRouter Vision models (gemma-4-31b, ling-3.2-flash) and used Groq to normalize structured text output.","start":"2026-11-19","end":"2026-11-19","ref":"[CloudWatch](https://000008.awsfcaj.com/); [CloudWatch Advanced](https://000036.awsfcaj.com/); [Cost and Usage Management](https://000064.awsfcaj.com/)"},{"day":"6","desc":"- Address priority defects; update architecture notes, deployment runbooks, and cleanup steps.\n- Reconcile Worklog entries with BlogsPosted and append completion dates and actual evidence.","start":"2026-11-20","end":"2026-11-20","ref":""}]}
 report_index: 9
 title: "Week 10 Worklog"
-date: 2026-09-14
+date: 2026-11-16
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-> 📌 **Status for 1.10 (Week 10 Worklog):** Currently left empty pending Week 10 worklog upload.
-> **Planned Content for Week 10:** Execute Phase 2 of the project (Application integration, CI/CD automation, and drafting the step-by-step Hands-on Workshop).
-
 ### Week 10 Objectives:
 
-* *(Empty — Planned to list Week 10 learning and hands-on objectives here)*
+* **Authentication Security Hardening:** Patch security vulnerabilities (`VULN-01..05` and 12 backend–frontend logic bugs), lock legacy Google endpoints, and enforce valid OTP verification prior to account activation.
+* **Multi-Provider AI Gateway & Vision OCR:** Build a multi-provider AI core (OpenRouter `:free`, Groq LLMs `openai/gpt-oss-120b`/`20b` with Multi-Bucket TPM Fallback) and separate Vision AI OCR (`gemma-4-31b`, `ling-3.2-flash`).
+* **Packaging Readiness & CloudWatch Lab Monitoring:** Review local testing and packaging prerequisites for MediMind Medical AI, practice CloudWatch logs/metrics in lab environments, and audit expected costs.
+* **Blog & Worklog Synchronization:** Audit titles, content, diagrams, and links across all three blogs (GuardDuty, CloudTrail, Notify) and align completion records with the Worklog.
 
 ### Tasks to be carried out this week:
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | *(Planned to record Monday tasks for Week 10)* | — | — | — |
-| 3 | *(Planned to record Tuesday tasks for Week 10)* | — | — | — |
-| 4 | *(Planned to record Wednesday tasks for Week 10)* | — | — | — |
-| 5 | *(Planned to record Thursday tasks for Week 10)* | — | — | — |
-| 6 | *(Planned to record Friday tasks for Week 10)* | — | — | — |
+| 2 | - Review local testing prerequisites and application packaging checklist for MediMind Medical AI.<br>- Prepare environment configurations, build package, and connections to required resources. | 16/11/2026 | 16/11/2026 | [Highly Available Web Applications](https://000101.awsfcaj.com/); [Deployment with AWS SAM](https://000080.awsfcaj.com/) |
+| 3 | - Authentication Security Hardening: Patched security vulnerabilities (VULN-01..05 and 12 backend–frontend logic bugs); locked legacy Google endpoints, enforced valid OTP verification prior to account activation; built the update_db.py CLI utility and DB cleanup scripts for testing.<br>- OpenRouter API (:free models) Integration: Integrated OpenRouter across all 5 AI modules for stable execution and operating cost optimization. | 17/11/2026 | 17/11/2026 |  |
+| 4 | - Test valid inputs, missing fields, and connection failure scenarios in the test environment.<br>- Audit titles, body text, diagrams, and links across all three blogs in BlogsPosted.<br>- Multi-Provider AI Gateway Core: Upgraded primary inference with Groq LLMs (openai/gpt-oss-120b, openai/gpt-oss-20b), handling reasoning fields and Multi-Bucket TPM Fallback against Rate Limits for the ChatBOT; enabled Groq AI Ranking for Clinical Nutrition. | 18/11/2026 | 18/11/2026 |  |
+| 5 | - Practice inspecting CloudWatch logs and operational metrics in lab environments; add appropriate alarms.<br>- Audit access permissions, unused lab resources, and expected cloud costs.<br>- Dedicated Vision AI OCR Pipeline: Routed prescription image reading to OpenRouter Vision models (gemma-4-31b, ling-3.2-flash) and used Groq to normalize structured text output. | 19/11/2026 | 19/11/2026 | [CloudWatch](https://000008.awsfcaj.com/); [CloudWatch Advanced](https://000036.awsfcaj.com/); [Cost and Usage Management](https://000064.awsfcaj.com/) |
+| 6 | - Address priority defects; update architecture notes, deployment runbooks, and cleanup steps.<br>- Reconcile Worklog entries with BlogsPosted and append completion dates and actual evidence. | 20/11/2026 | 20/11/2026 |  |
 
 ### Week 10 Achievements:
 
-* *(Empty — Planned to summarize Week 10 technical achievements and completed labs here)*
+* **1. Security Hardening & Multi-Provider AI Core for MediMind Medical AI:**
+  * **Authentication Security:** Patched `VULN-01..05` and 12 backend–frontend logic defects, locked legacy Google endpoints, enforced OTP activation, and built `update_db.py` CLI plus DB cleanup scripts for testing.
+  * **Multi-Provider AI Gateway & OCR:** Integrated OpenRouter (`:free` models) across all 5 AI modules, upgraded primary inference to Groq LLMs (Multi-Bucket TPM Fallback, Groq AI Ranking), and built a dedicated Vision AI OCR flow (`gemma-4-31b`, `ling-3.2-flash`).
+
+* **2. Local Verification, CloudWatch Lab Monitoring & Runbooks:**
+  * **Scenario Verification:** Tested valid/missing inputs and connection failures, resolving priority defects ahead of packaging.
+  * **Observability & Cleanup:** Practiced CloudWatch log/metric monitoring in lab environments, audited expected costs, and updated deployment and resource cleanup instructions.
+
+* **3. Three-Blog Review & Worklog Synchronization:**
+  * **Full Blog Audit:** Reviewed all three technical blogs: Amazon GuardDuty, AWS CloudTrail, and AWS End User Messaging Notify.
+  * **Cross-Section Alignment:** Synchronized titles, diagrams, citations, and timelines between Worklog and BlogsPosted.
+
+* **4. Next Week Plan:**
+  * **Week 11 Focus:** Planned — Hold FCAJ team AWS architecture review, add HTTP Security Hardening & Regression Tests, and finalize the AWS deployment diagram for MediMind Medical AI.

@@ -79,3 +79,7 @@ Amazon GuardDuty giải quyết nút thắt cổ chai trong phân tích dữ li�
 ### Sơ đồ kiến trúc
 
 ![Sơ đồ kiến trúc](images/guardduty-architecture.png)
+
+### Minh chứng đăng tải trên AWS Study Group VN
+
+![Minh chứng đăng tải bài viết Amazon GuardDuty trên AWS Study Group VN](images/guardduty-aws-study-group-post.jpg)

@@ -1,32 +1,45 @@
 ---
 report_key: "worklogs"
 report_language: "vi"
-report_fields: {"objectives":"","achievements":"","tasks":[]}
+report_fields: {"objectives":"- Xác thực Google OAuth 2.0 & OTP 6 số: Kết nối Frontend–Backend, xây dựng luồng đăng nhập/đăng ký qua Google OAuth 2.0 (HMAC state, WebView Guard, deferred DB creation) và gửi OTP qua Gmail SMTP/SpeedSMS.\n- Hồ sơ Y tế Cá nhân (Clinical Profile) & Quyền riêng tư EHR: Thiết kế giao diện hồ sơ (Unique Clinical ID 8 số, 34 tỉnh/thành), bổ sung Eye Masking 7 trường nhạy cảm, lưu trữ 3 tầng và Privacy-First.\n- Giao diện Song ngữ (VI ↔ EN) & SPA: Đồng bộ Việt/Anh toàn giao diện, hoàn thiện tab Cài đặt (4 nhóm), URL Hash Routing, Light/Dark Theme và Floating Chatbox.\n- Kế hoạch hạ tầng & Blog số 2 — AWS CloudTrail: Rà soát sơ đồ hạ tầng/dự toán chi phí thử nghiệm và hoàn thiện bài AWS CloudTrail trong BlogsPosted.","achievements":"1. Xác thực Google OAuth 2.0, OTP & Luồng Frontend–Backend:\n- Luồng đăng nhập an toàn: Hoàn thiện Google OAuth 2.0 tách biệt đăng nhập/đăng ký (bảo vệ state bằng HMAC, WebView Guard, Account Chooser) kết hợp xác thực OTP 6 số qua Gmail SMTP và SpeedSMS Việt Nam.\n- Kiểm tra đầu vào & Báo lỗi: Kiểm thử đầy đủ các tình huống thiếu/sai định dạng dữ liệu và đồng bộ trạng thái đang tải, thành công, báo lỗi trên giao diện.\n\n2. Hồ sơ Y tế Cá nhân (EHR Privacy) & Giao diện Song ngữ SPA:\n- Bảo vệ dữ liệu nhạy cảm: Thiết kế Hồ sơ Y tế Cá nhân bố cục 1:2 (Clinical ID 8 số, 34 tỉnh/thành), Eye Masking 7 trường nhạy cảm, kiến trúc lưu trữ 3 tầng (sessionStorage + DB + cross-tab sync 0.01s) và Privacy-First loại bỏ mock data cho khách.\n- Trải nghiệm người dùng SPA: Hoàn thiện giao diện song ngữ VI ↔ EN, tab Cài đặt 4 nhóm cấu hình, URL Hash Routing giữ trạng thái khi reload, Light/Dark Theme và Floating Chatbox.\n\n3. Kế hoạch hạ tầng & Hoàn thiện Blog số 2 — AWS CloudTrail:\n- Kế hoạch triển khai: Có sơ đồ hạ tầng và dự toán chi phí ban đầu cho phương án thử nghiệm.\n- Bổ sung BlogsPosted: Hoàn thiện blog số 2 về AWS CloudTrail và phân biệt rõ vai trò ghi nhận hoạt động của CloudTrail với phát hiện đe dọa của GuardDuty.\n\n4. Chuyển tiếp kế hoạch tuần tiếp theo:\n- Định hướng Tuần 9: Kế hoạch — Chuẩn bị mạng VPC, phân quyền IAM/Security Group, kết nối lớp dữ liệu, tìm hiểu KMS/WAF và hoàn thiện blog số 3 về AWS End User Messaging Notify.","tasks":[{"day":"2","desc":"- Kết nối một chức năng mẫu từ giao diện Frontend đến Backend.\n- Kiểm tra cấu trúc dữ liệu gửi đi và kết quả phản hồi trả về.","start":"2026-11-02","end":"2026-11-02","ref":"[Frontend Integration with API Gateway](https://000135.awsfcaj.com/); [Frontend for Serverless APIs](https://000079.awsfcaj.com/)"},{"day":"3","desc":"- Kiểm tra các tình huống thiếu thông tin, sai định dạng và không tìm thấy dữ liệu.\n- Biên soạn bài AWS CloudTrail về Event history, management events và data events.\n- Hoàn thiện Google OAuth 2.0 & OTP 6 số: Xây dựng luồng đăng nhập/đăng ký tách biệt qua Google OAuth 2.0 (bảo vệ state bằng HMAC, WebView Guard, Google Account Chooser, deferred DB creation); tích hợp gửi OTP qua Gmail SMTP và SpeedSMS Việt Nam.","start":"2026-11-03","end":"2026-11-03","ref":"[Building Serverless APIs](https://000066.awsfcaj.com/); [Blog AWS CloudTrail](https://github.com/NitaxIso/aws-worklog-fcaj/blob/main/content/3-BlogsPosted/3.2-Blog2/_index.vi.md)"},{"day":"4","desc":"- Điều chỉnh trạng thái đang tải, thành công và báo lỗi trên giao diện.\n- Đối chiếu thông báo hiển thị cho người dùng với phản hồi từ API.\n- Hồ sơ Y tế Cá nhân (Clinical Profile) & Quyền riêng tư EHR: Thiết kế lại giao diện hồ sơ (bố cục 1:2, Unique Clinical ID 8 chữ số, 34 tỉnh/thành); bổ sung Eye Masking che giấu 7 trường nhạy cảm; xây dựng kiến trúc lưu trữ 3 tầng (sessionStorage + DB + cross-tab sync 0.01s) và áp dụng cơ chế Privacy-First loại bỏ mock data cho khách.","start":"2026-11-04","end":"2026-11-04","ref":"[Frontend for Serverless APIs](https://000079.awsfcaj.com/)"},{"day":"5","desc":"- Rà soát cấu hình môi trường và thông tin kết nối của ứng dụng.\n- Kiểm tra phạm vi ghi nhận sự kiện, chi phí và nguồn tham khảo trong bài CloudTrail.\n- Giao diện Song ngữ (VI ↔ EN) & Cài đặt: Việt hóa/Anh hóa đồng bộ toàn bộ giao diện và hoàn thiện tab Cài đặt với 4 nhóm cấu hình.","start":"2026-11-05","end":"2026-11-05","ref":"[Secrets Manager](https://000096.awsfcaj.com/); [IAM](https://000002.awsfcaj.com/)"},{"day":"6","desc":"- Hoàn thiện sơ đồ hạ tầng và dự toán chi phí cho phương án thử nghiệm.\n- Kiểm tra bố cục, sơ đồ, liên kết và hoàn thiện blog CloudTrail trong BlogsPosted.\n- Triển khai URL Hash Routing giữ trạng thái khi reload, chuẩn hóa Light/Dark Theme và bổ sung Floating Chatbox.","start":"2026-11-06","end":"2026-11-06","ref":"[Highly Available Web Applications](https://000101.awsfcaj.com/); [AWS Budgets](https://000007.awsfcaj.com/); [BlogsPosted](https://github.com/NitaxIso/aws-worklog-fcaj/tree/main/content/3-BlogsPosted)"}]}
 report_index: 7
 report_shared: {"weekNum":8}
 title: "Worklog Tuần 8"
-date: 2026-09-14
+date: 2026-11-02
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-> 📌 **Trạng thái mục 1.8 (Worklog Tuần 8):** Hiện đang để trống nội dung vì chưa tới/chưa đăng tải nhật ký của Tuần 8.
-> **Dự định thực hiện trong Tuần 8:** Khảo sát yêu cầu đề tài đồ án thực tập, thiết kế sơ đồ kiến trúc Solution Architecture và hoàn thiện Bản đề xuất (Proposal) kèm dự toán AWS Pricing Calculator.
-
 ### Mục tiêu tuần 8:
 
-* *(Đang để trống — Dự định cập nhật danh sách các mục tiêu kiến thức và kỹ năng thực hành của Tuần 8 tại đây)*
+* **Xác thực Google OAuth 2.0 & OTP 6 số:** Kết nối Frontend–Backend, xây dựng luồng đăng nhập/đăng ký qua Google OAuth 2.0 (HMAC state, WebView Guard, deferred DB creation) và gửi OTP qua Gmail SMTP/SpeedSMS.
+* **Hồ sơ Y tế Cá nhân (Clinical Profile) & Quyền riêng tư EHR:** Thiết kế giao diện hồ sơ (Unique Clinical ID 8 số, 34 tỉnh/thành), bổ sung Eye Masking 7 trường nhạy cảm, lưu trữ 3 tầng và Privacy-First.
+* **Giao diện Song ngữ (VI ↔ EN) & SPA:** Đồng bộ Việt/Anh toàn giao diện, hoàn thiện tab Cài đặt (4 nhóm), URL Hash Routing, Light/Dark Theme và Floating Chatbox.
+* **Kế hoạch hạ tầng & Blog số 2 — AWS CloudTrail:** Rà soát sơ đồ hạ tầng/dự toán chi phí thử nghiệm và hoàn thiện bài AWS CloudTrail trong BlogsPosted.
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | *(Dự định cập nhật công việc Thứ 2 của Tuần 8)* | — | — | — |
-| 3 | *(Dự định cập nhật công việc Thứ 3 của Tuần 8)* | — | — | — |
-| 4 | *(Dự định cập nhật công việc Thứ 4 của Tuần 8)* | — | — | — |
-| 5 | *(Dự định cập nhật công việc Thứ 5 của Tuần 8)* | — | — | — |
-| 6 | *(Dự định cập nhật công việc Thứ 6 của Tuần 8)* | — | — | — |
+| 2 | - Kết nối một chức năng mẫu từ giao diện Frontend đến Backend.<br>- Kiểm tra cấu trúc dữ liệu gửi đi và kết quả phản hồi trả về. | 02/11/2026 | 02/11/2026 | [Frontend Integration with API Gateway](https://000135.awsfcaj.com/); [Frontend for Serverless APIs](https://000079.awsfcaj.com/) |
+| 3 | - Kiểm tra các tình huống thiếu thông tin, sai định dạng và không tìm thấy dữ liệu.<br>- Biên soạn bài AWS CloudTrail về Event history, management events và data events.<br>- Hoàn thiện Google OAuth 2.0 & OTP 6 số: Xây dựng luồng đăng nhập/đăng ký tách biệt qua Google OAuth 2.0 (bảo vệ state bằng HMAC, WebView Guard, Google Account Chooser, deferred DB creation); tích hợp gửi OTP qua Gmail SMTP và SpeedSMS Việt Nam. | 03/11/2026 | 03/11/2026 | [Building Serverless APIs](https://000066.awsfcaj.com/); [Blog AWS CloudTrail](https://github.com/NitaxIso/aws-worklog-fcaj/blob/main/content/3-BlogsPosted/3.2-Blog2/_index.vi.md) |
+| 4 | - Điều chỉnh trạng thái đang tải, thành công và báo lỗi trên giao diện.<br>- Đối chiếu thông báo hiển thị cho người dùng với phản hồi từ API.<br>- Hồ sơ Y tế Cá nhân (Clinical Profile) & Quyền riêng tư EHR: Thiết kế lại giao diện hồ sơ (bố cục 1:2, Unique Clinical ID 8 chữ số, 34 tỉnh/thành); bổ sung Eye Masking che giấu 7 trường nhạy cảm; xây dựng kiến trúc lưu trữ 3 tầng (sessionStorage + DB + cross-tab sync 0.01s) và áp dụng cơ chế Privacy-First loại bỏ mock data cho khách. | 04/11/2026 | 04/11/2026 | [Frontend for Serverless APIs](https://000079.awsfcaj.com/) |
+| 5 | - Rà soát cấu hình môi trường và thông tin kết nối của ứng dụng.<br>- Kiểm tra phạm vi ghi nhận sự kiện, chi phí và nguồn tham khảo trong bài CloudTrail.<br>- Giao diện Song ngữ (VI ↔ EN) & Cài đặt: Việt hóa/Anh hóa đồng bộ toàn bộ giao diện và hoàn thiện tab Cài đặt với 4 nhóm cấu hình. | 05/11/2026 | 05/11/2026 | [Secrets Manager](https://000096.awsfcaj.com/); [IAM](https://000002.awsfcaj.com/) |
+| 6 | - Hoàn thiện sơ đồ hạ tầng và dự toán chi phí cho phương án thử nghiệm.<br>- Kiểm tra bố cục, sơ đồ, liên kết và hoàn thiện blog CloudTrail trong BlogsPosted.<br>- Triển khai URL Hash Routing giữ trạng thái khi reload, chuẩn hóa Light/Dark Theme và bổ sung Floating Chatbox. | 06/11/2026 | 06/11/2026 | [Highly Available Web Applications](https://000101.awsfcaj.com/); [AWS Budgets](https://000007.awsfcaj.com/); [BlogsPosted](https://github.com/NitaxIso/aws-worklog-fcaj/tree/main/content/3-BlogsPosted) |
 
 ### Kết quả đạt được tuần 8:
 
-* *(Đang để trống — Dự định tổng kết các kiến thức đã nắm vững, bài Lab hoàn thành và đánh giá tiến độ Tuần 8 tại đây)*
+* **1. Xác thực Google OAuth 2.0, OTP & Luồng Frontend–Backend:**
+  * **Luồng đăng nhập an toàn:** Hoàn thiện Google OAuth 2.0 tách biệt đăng nhập/đăng ký (bảo vệ state bằng HMAC, WebView Guard, Account Chooser) kết hợp xác thực OTP 6 số qua Gmail SMTP và SpeedSMS Việt Nam.
+  * **Kiểm tra đầu vào & Báo lỗi:** Kiểm thử đầy đủ các tình huống thiếu/sai định dạng dữ liệu và đồng bộ trạng thái đang tải, thành công, báo lỗi trên giao diện.
+
+* **2. Hồ sơ Y tế Cá nhân (EHR Privacy) & Giao diện Song ngữ SPA:**
+  * **Bảo vệ dữ liệu nhạy cảm:** Thiết kế Hồ sơ Y tế Cá nhân bố cục 1:2 (Clinical ID 8 số, 34 tỉnh/thành), Eye Masking 7 trường nhạy cảm, kiến trúc lưu trữ 3 tầng (sessionStorage + DB + cross-tab sync 0.01s) và Privacy-First loại bỏ mock data cho khách.
+  * **Trải nghiệm người dùng SPA:** Hoàn thiện giao diện song ngữ VI ↔ EN, tab Cài đặt 4 nhóm cấu hình, URL Hash Routing giữ trạng thái khi reload, Light/Dark Theme và Floating Chatbox.
+
+* **3. Kế hoạch hạ tầng & Hoàn thiện Blog số 2 — AWS CloudTrail:**
+  * **Kế hoạch triển khai:** Có sơ đồ hạ tầng và dự toán chi phí ban đầu cho phương án thử nghiệm.
+  * **Bổ sung BlogsPosted:** Hoàn thiện blog số 2 về AWS CloudTrail và phân biệt rõ vai trò ghi nhận hoạt động của CloudTrail với phát hiện đe dọa của GuardDuty.
+
+* **4. Chuyển tiếp kế hoạch tuần tiếp theo:**
+  * **Định hướng Tuần 9:** Kế hoạch — Chuẩn bị mạng VPC, phân quyền IAM/Security Group, kết nối lớp dữ liệu, tìm hiểu KMS/WAF và hoàn thiện blog số 3 về AWS End User Messaging Notify.

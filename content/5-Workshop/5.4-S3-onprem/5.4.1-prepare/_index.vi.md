@@ -1,10 +1,9 @@
 ---
-title: "Bước 5.4.1 - Chuẩn bị môi trường tích hợp"
-date: 2026-09-14
+title: "Build Docker Image & Đẩy lên Amazon ECR"
+date: 2026-11-27
 weight: 1
 chapter: false
-pre: " <b> 5.4.1. </b> "
+pre: " <b> 5.4.1 </b> "
 ---
 
-> 📌 **Trạng thái mục 5.4.1. (Bước 5.4.1 - Chuẩn bị môi trường tích hợp):** Hiện đang để trống.
-> **Dự định thực hiện:** Dự định trình bày bước chuẩn bị môi trường cho phần tích hợp ứng dụng.
+Đã tạo Amazon ECR `medimind-clinical-ai` (`scanOnPush=true`) và build image `v1.0.0` (`333.87 MB`) từ nhánh `main` qua AWS CodeBuild. Xem chi tiết và Ảnh 09 tại [5.4](../).

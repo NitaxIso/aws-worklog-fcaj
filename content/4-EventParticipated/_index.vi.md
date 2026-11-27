@@ -1,13 +1,14 @@
 ---
 title: "Các events đã tham gia"
-date: 2026-09-14
+date: 2026-11-24
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-> 📌 **Trạng thái mục 4 (Các events đã tham gia):** Hiện đang để trống. Dự định ghi nhận báo cáo thu hoạch cho tối thiểu **3 sự kiện / hội thảo / workshop của AWS** tham dự trong kỳ thực tập:
+Danh sách các sự kiện, hội thảo và hoạt động cộng đồng AWS đã tham dự trong kỳ thực tập First Cloud AI Journey (FCAJ):
 
-* **[Event 1](4.1-Event1/)**: *(Đang để trống — Dự định cập nhật báo cáo thu hoạch Sự kiện 1)*
-* **[Event 2](4.2-Event2/)**: *(Đang để trống — Dự định cập nhật báo cáo thu hoạch Sự kiện 2)*
-* **[Event 3](4.3-Event3/)**: *(Đang để trống — Dự định cập nhật báo cáo thu hoạch Sự kiện 3)*
+* **[Event 1 — FCAJ Buildrathon Kickoff](4.1-Event1/)** (26/09/2026)
+* **[Event 2 — AWS Cloud and AI Day Hanoi](4.2-Event2/)** (29/09/2026)
+* **[Event 3 — From Prototype to Production](4.3-Event3/)** (14/11/2026)
+* **[Event 4 — AWS Student Community Day Vietnam 2026](4.4-Event4/)** (21/11/2026)

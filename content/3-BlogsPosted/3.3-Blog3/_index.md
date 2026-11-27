@@ -1,17 +1,17 @@
 ---
 report_key: "blogEntries"
 report_language: "en"
-report_fields: {"title":"1AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza","summary":"Summary: AWS End User Messaging Notify supports OTPs via SMS/Voice with managed sender identities in supported markets; the article discusses SMS Protect, rate limits, OTP expiration, and compliance requirements.","content":""}
+report_fields: {"title":"AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza","summary":"Summary: AWS End User Messaging Notify supports OTPs via SMS/Voice with managed sender identities in supported markets; the article discusses SMS Protect, rate limits, OTP expiration, and compliance requirements.","content":""}
 report_index: 2
 report_shared: {"num":3}
-title: "1AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER"
+title: "AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER"
 date: ""
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# 1AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER
+# AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER
 
 When building applications, sending OTPs is one of the most common ways to verify users. However, with traditional SMS deployment on AWS, you may need to register phone numbers, configure sender IDs, and complete procedures with carriers. Depending on the country, this process can take anywhere from a few days to several weeks.
 
@@ -100,3 +100,7 @@ However, before production deployment, businesses still need to assess actual co
 ### Architecture diagram
 
 ![Architecture diagram](images/notify-otp-architecture.png)
+
+### Publication evidence on AWS Study Group VN
+
+![Publication evidence of AWS End User Messaging Notify article on AWS Study Group VN](images/notify-aws-study-group-post.jpg)

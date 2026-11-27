@@ -1,10 +1,10 @@
 ---
-title: "Bước 5.3.2 - Kiểm tra kết nối hạ tầng"
-date: 2026-09-14
+title: "Khởi tạo RDS PostgreSQL, S3 Backup & Secrets Manager"
+date: 2026-11-27
 weight: 2
 chapter: false
-pre: " <b> 5.3.2. </b> "
+pre: " <b> 5.3.2 </b> "
 ---
 
-> 📌 **Trạng thái mục 5.3.2. (Bước 5.3.2 - Kiểm tra kết nối hạ tầng):** Hiện đang để trống.
-> **Dự định thực hiện:** Dự định trình bày các bước kiểm tra kết nối và xác thực cấu hình ở bước 5.3.2.
+### Khởi tạo RDS PostgreSQL 16.16, S3 Backup Bucket & 3 nhóm AWS Secrets Manager
+Xem chi tiết lệnh và ảnh minh chứng (Ảnh 06, 07, 08) tại mục [5.3. Khởi tạo Hạ tầng AWS 3 Tầng](../).
