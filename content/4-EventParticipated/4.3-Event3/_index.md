@@ -91,3 +91,10 @@ Analyzing the Reliability pillar (Health check, Retry, Failover, Alarm) and Cost
 Reference architecture combining ALB, NAT Gateway, Amazon ECS/Fargate in Multi-AZ Private Subnets, Amazon ECR, Amazon Bedrock, Tavily, LangFuse, CloudWatch, IAM, Secrets Manager, Cost Explorer, and AWS Budgets.
 
 ![Photo 6: AWS Architecture Diagram — Strands Agent on Multi-AZ ECS/Fargate integrated with Bedrock, Tavily, and LangFuse](images/aws_architecture_strands_agent.jpg)
+
+---
+
+#### 📸 Photo 7: On-site check-in selfie with fellow attendees at From Prototype to Production at the AWS Vietnam office
+On-site check-in moment with fellow attendees inside the AWS Vietnam Office hall (26th Floor, Bitexco Financial Tower) during the morning session.
+
+![Photo 7: On-site check-in selfie with fellow attendees at From Prototype to Production at the AWS Vietnam office](images/prototype_attendee_checkin.jpg)

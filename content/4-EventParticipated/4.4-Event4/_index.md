@@ -123,3 +123,10 @@ Student representatives from the four AWS Student Builder Groups sharing learnin
 All speakers, organizers, and student attendees gathering for a group photo at the AWS Vietnam Office, 26th Floor, Bitexco Financial Tower.
 
 ![Photo 9: Group commemorative photo of AWS Student Community Day Vietnam 2026 participants](images/community_day_event_participants_group.jpg)
+
+---
+
+#### 📸 Photo 10: On-site check-in selfie with fellow attendees in the AWS Student Community Day Vietnam 2026 hall
+On-site check-in moment with fellow student attendees inside the AWS Vietnam Office hall (26th Floor, Bitexco Financial Tower) during the morning session.
+
+![Photo 10: On-site check-in selfie with fellow attendees in the AWS Student Community Day Vietnam 2026 hall](images/community_day_attendee_checkin.jpg)

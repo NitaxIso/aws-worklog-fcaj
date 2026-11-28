@@ -700,6 +700,78 @@ button, a, input {
   color: #94a3b8;
 }
 
+.fc-wl-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fc-wl-kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+.fc-wl-intro {
+  padding: 24px 28px;
+}
+
+.fc-wl-lead {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--fc-ink);
+}
+
+.fc-wl-intro-list {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 13.8px;
+  line-height: 1.65;
+  color: var(--fc-muted);
+}
+
+.fc-wl-intro-list strong {
+  color: var(--fc-ink);
+}
+
+.fc-wl-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-wl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.fc-wl-date,
+.fc-wl-count {
+  font-family: var(--fc-font-mono);
+  font-size: 12px;
+  color: var(--fc-muted);
+  background: var(--fc-bg);
+  border: 1px solid var(--fc-line-soft);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.fc-index > a.fc-worklog-row[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .fc-wl-kpis {
+    grid-template-columns: 1fr;
+  }
+  .fc-wl-intro {
+    padding: 18px 20px;
+  }
+}
+
 /* ==========================================================================
    Two-Column Workspace (Worklog, Proposal, Workshop)
    ========================================================================== */

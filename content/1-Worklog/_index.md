@@ -6,7 +6,12 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This section documents the **11-week** internship worklog at the **AWS First Cloud AI Journey (FCAJ)** program from **14/09/2026** to **30/11/2026**:
+This section documents the **11-week** internship **Worklog** at the **AWS First Cloud AI Journey (FCAJ)** program from **14/09/2026** to **30/11/2026**. Every weekly log follows a consistent three-part structure — **Weekly Objectives**, **Daily Task Table with References**, and **Engineering Outcomes** — organized across 4 progressive phases:
+
+- **Phase 1 (Weeks 1 – 3) — AWS Core & Networking:** Free Tier account security, IAM Least Privilege, Multi-AZ VPC, EC2, Zero-SSH (SSM Session Manager), S3, EFS, and RDS PostgreSQL.
+- **Phase 2 (Weeks 4 – 6) — Security, Containers & High Availability:** KMS, Secrets Manager, WAF, ACM, CloudTrail/GuardDuty, Docker/ECR/CodeBuild, ALB/ASG/CloudFront/CloudWatch, and Proposal drafting.
+- **Phase 3 (Weeks 7 – 9) — MediMind Clinical AI & 3 Security Blogs:** Building core clinical modules (Gemini/RAG, 8-step OCR, Google OAuth/OTP, Nutrition, Google Maps) and publishing 3 AWS technical blogs.
+- **Phase 4 (Weeks 10 – 11) — CI/Security Hardening & Multi-AZ Deployment:** PR Quality Gate CI, Groq Multi-Key Failover, 95 `pytest` suites, and Multi-AZ AWS infrastructure alignment (`ap-southeast-1`).
 
 **Week 1:** [Onboarding, AWS Free Tier Account Security, IAM, Budgets & Automated CI/CD Report Site](1.1-Week1/)
 

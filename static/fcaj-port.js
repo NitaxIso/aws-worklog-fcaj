@@ -33,8 +33,56 @@ function overview() {
 }
 function heading(k,title,desc='') {return `<div class="fc-heading"><div><p class="fc-eyebrow">${k}</p><h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</div></div>`;}
 function worklog() {
- const req=Number(app.currentRoute.split('week-')[1])||app.data.currentWeek||1,totalWeeks=(app.data.worklogs||[]).length,w=app.data.worklogs.find(x=>x.weekNum===req)||app.data.worklogs[0],n=w.weekNum,c=w[app.currentLang]||w.vi;
- return heading('01 / WORKLOG',L('Nhật ký công việc','Worklog Journal'),L('Hành trình học tập & thực hành AWS trong 11 tuần.','11 weeks of AWS learning and hands-on practice.'))+`<div class="fc-workspace"><aside class="fc-week-list fc-panel"><p class="fc-eyebrow">${L('11 TUẦN THỰC TẬP','11-WEEK JOURNAL')}</p>${app.data.worklogs.map(x=>link(`worklog/week-${x.weekNum}`,`<span class="fc-week-number">${String(x.weekNum).padStart(2,'0')}</span><span>${L('Tuần','Week')} ${x.weekNum}<small>${isWeekPopulated(x,app.currentLang)?L('Có nội dung','Content available'):L('Dự định','Planned')}</small></span><span>${isWeekPopulated(x,app.currentLang)?'✓':'○'}</span>`,x.weekNum===n?'active':'')).join('')}</aside><article class="fc-week-detail fc-panel"><div class="fc-heading"><div><p class="fc-eyebrow">1.${n} · WEEK ${String(n).padStart(2,'0')}</p><h2>${L('Worklog Tuần','Week')} ${n}</h2></div>${badge(isWeekPopulated(w,app.currentLang))}</div><section class="fc-objectives"><h3>${L('Mục tiêu tuần','Weekly Objectives')}</h3>${prose(c.objectives)}</section><h3>${L('Bảng công việc','Daily Tasks')}</h3><div class="fc-table-scroll"><table><thead><tr>${[L('Thứ','Day'),L('Nội dung công việc','Task Description'),L('Bắt đầu','Start'),L('Hoàn thành','End'),L('Tham khảo','References')].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${(c.tasks||[]).map(t=>`<tr><td>${E(t.day)}</td><td>${prose(t.desc)}</td><td>${E(t.start)}</td><td>${E(t.end)}</td><td>${formatRefCell(t.ref)}</td></tr>`).join('')||`<tr><td colspan="5">${empty()}</td></tr>`}</tbody></table></div><section class="fc-outcomes"><h3>${L('Kết quả đạt được','Achievements & Outcomes')}</h3>${prose(c.achievements)}</section><div class="fc-actions">${n>1?link('worklog/week-'+(n-1),'← '+L('Tuần trước','Previous'),'fc-button'):''}${n<totalWeeks?link('worklog/week-'+(n+1),L('Tuần sau','Next')+' →','fc-button'):''}</div></article></div>`;
+ const weeks=app.data.worklogs||[],totalWeeks=weeks.length,hasWeek=/week-\d+/i.test(app.currentRoute);
+ const inlineMd=s=>E(s||'').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ const docPath=`content/1-Worklog/${app.currentLang==='en'?'_index.md':'_index.vi.md'}`;
+ const doc=repositoryDocuments.find(d=>d.path===docPath);
+ const body=doc?.body||'';
+ const weekSummaries=new Map();
+ for(const match of body.matchAll(/^\*\*(?:Tuần|Week)\s+(\d+):\*\*\s+\[([^\]]+)\]/gm)){
+  weekSummaries.set(Number(match[1]),match[2]);
+ }
+ const weekLabel=num=>{
+  const s=weekSummaries.get(num)||'';
+  const short=s.length>68?s.slice(0,67).trimEnd()+'…':s;
+  return `${L('Tuần','Week')} ${num}${short?' · '+short:''}`;
+ };
+ if(!hasWeek){
+  const m=metrics();
+  const blocks=body.split(/\r?\n\s*\r?\n/).map(b=>b.trim()).filter(Boolean);
+  const introPara=blocks.find(b=>!b.startsWith('-')&&!/^\*\*(?:Tuần|Week)\s+\d+/i.test(b))||'';
+  const phaseBlock=blocks.find(b=>b.startsWith('- '))||'';
+  const phases=phaseBlock?phaseBlock.split(/\r?\n/).filter(l=>l.trim().startsWith('- ')).map(l=>l.trim().slice(2)):[];
+  const fmtRange=tasks=>{
+   if(!Array.isArray(tasks)||!tasks.length)return '';
+   const dates=tasks.flatMap(t=>[t.start,t.end]).filter(Boolean).sort();
+   if(!dates.length)return '';
+   const fmt=d=>{const p=String(d).split('-');return p.length===3?`${p[2]}/${p[1]}`:d;};
+   return `${fmt(dates[0])} – ${fmt(dates[dates.length-1])}`;
+  };
+  const kpis=[
+   [L('THỜI GIAN THỰC TẬP','INTERNSHIP PERIOD'),`${totalWeeks} ${L('Tuần','Weeks')}`,'14/09/2026 – 30/11/2026'],
+   [L('TIẾN ĐỘ NHẬT KÝ','WORKLOG PROGRESS'),`${m.done} / ${totalWeeks} ${L('Tuần','Weeks')}`,L('Đầy đủ song ngữ VI / EN','Complete bilingual VI / EN')],
+   [L('ĐẦU VIỆC ĐÃ GHI NHẬN','TASKS LOGGED'),`${m.tasks} ${L('Đầu việc','Tasks')}`,L('Kèm mục tiêu, ngày & kết quả','With objectives, dates & outcomes')]
+  ];
+  const rows=weeks.map(x=>{
+   const c=x[app.currentLang]||x.vi||{},ok=isWeekPopulated(x,app.currentLang),taskCnt=(c.tasks||[]).length,span=fmtRange(c.tasks);
+   const summary=weekSummaries.get(x.weekNum)||((c.objectives||'').split('\n')[0]||'').replace(/^-\s*/,'');
+   return link(`worklog/week-${x.weekNum}`,`<span class="fc-index-num">${String(x.weekNum).padStart(2,'0')}</span><div class="fc-wl-row-main"><div class="fc-wl-head"><h3>${L('Tuần','Week')} ${x.weekNum}</h3>${span?`<span class="fc-wl-date">${E(span)}</span>`:''}<span class="fc-wl-count">${taskCnt} ${L('đầu việc','tasks')}</span>${badge(ok)}</div><p>${inlineMd(summary)}</p></div><span class="fc-arrow">→</span>`,'fc-worklog-row');
+  }).join('');
+  const ovPager=pagerNav(
+   {route:'thong-tin',label:L('Trang trước','Previous Page'),title:L('Tổng quan báo cáo thực tập','Internship Report Overview')},
+   {route:'worklog/week-1',label:L('Trang tiếp theo','Next Page'),title:weekLabel(1)}
+  );
+  return heading('01 / WORKLOG',L('Nhật ký công việc (11 tuần thực tập)','Internship Worklog (11-Week Overview)'),L('Tổng quan lộ trình học tập, thực hành AWS và xây dựng dự án MediMind Clinical AI theo từng tuần.','Overview of weekly AWS learning milestones, hands-on labs, and MediMind Clinical AI engineering progress.'))+`<div class="fc-wl-overview"><div class="fc-prop-kpis fc-wl-kpis">${kpis.map(([k,v,s])=>`<div class="fc-prop-kpi"><small>${E(k)}</small><strong>${E(v)}</strong><span>${E(s)}</span></div>`).join('')}</div><section class="fc-panel fc-wl-intro"><p class="fc-eyebrow">${L('TỔNG QUAN LỘ TRÌNH 4 CHẶNG','4-PHASE INTERNSHIP ROADMAP')}</p>${introPara?`<p class="fc-wl-lead">${inlineMd(introPara)}</p>`:''}${phases.length?`<ul class="fc-wl-intro-list">${phases.map(p=>`<li>${inlineMd(p)}</li>`).join('')}</ul>`:''}</section><div class="fc-filterbar"><label>⌕ <input id="fc-worklog-filter" placeholder="${L('Tìm theo tuần hoặc từ khóa (VPC, WAF, OCR, RDS, Groq…)','Filter by week or keyword (VPC, WAF, OCR, RDS, Groq…)')}" aria-label="${L('Lọc nhật ký tuần','Filter weekly worklogs')}"></label><span class="fc-mono">${String(totalWeeks).padStart(2,'0')} ${L('tuần thực tập','weekly logs')}</span></div><section class="fc-index fc-panel" id="fc-worklog-index">${rows}</section>${ovPager}</div>`;
+ }
+ const req=Number(app.currentRoute.split('week-')[1])||app.data.currentWeek||1,w=weeks.find(x=>x.weekNum===req)||weeks[0],n=w.weekNum,c=w[app.currentLang]||w.vi;
+ const topBar=`<div class="fc-reader-top">${link('worklog','← '+L('Tổng quan 11 tuần','All 11 Weeks'),'fc-button')}<div class="fc-reader-quick">${n>1?link('worklog/week-'+(n-1),'← '+L('Tuần trước','Prev'),'fc-button fc-mini-btn'):''}${n<totalWeeks?link('worklog/week-'+(n+1),L('Tuần sau','Next')+' →','fc-button fc-mini-btn'):''}<span class="fc-eyebrow">1.${n} / ${totalWeeks}</span></div></div>`;
+ const weekPager=pagerNav(
+  n>1?{route:'worklog/week-'+(n-1),label:L('Tuần trước','Previous Week'),title:weekLabel(n-1)}:{route:'worklog',label:L('Quay lại tổng quan','Back to Overview'),title:L('01 · Tổng quan 11 tuần Worklog','01 · 11-Week Worklog Overview')},
+  n<totalWeeks?{route:'worklog/week-'+(n+1),label:L('Tuần tiếp theo','Next Week'),title:weekLabel(n+1)}:{route:'proposal',label:L('Chương tiếp theo','Next Chapter'),title:L('02 · Bản đề xuất kiến trúc (Proposal)','02 · AWS Architecture Proposal')}
+ );
+ return topBar+heading('01 / WORKLOG',L('Nhật ký công việc','Worklog Journal'),L('Hành trình học tập & thực hành AWS trong 11 tuần.','11 weeks of AWS learning and hands-on practice.'))+`<div class="fc-workspace"><aside class="fc-week-list fc-panel"><p class="fc-eyebrow">${L('11 TUẦN THỰC TẬP','11-WEEK JOURNAL')}</p>${weeks.map(x=>link(`worklog/week-${x.weekNum}`,`<span class="fc-week-number">${String(x.weekNum).padStart(2,'0')}</span><span>${L('Tuần','Week')} ${x.weekNum}<small>${isWeekPopulated(x,app.currentLang)?L('Có nội dung','Content available'):L('Dự định','Planned')}</small></span><span>${isWeekPopulated(x,app.currentLang)?'✓':'○'}</span>`,x.weekNum===n?'active':'')).join('')}</aside><article class="fc-week-detail fc-panel"><div class="fc-heading"><div><p class="fc-eyebrow">1.${n} · WEEK ${String(n).padStart(2,'0')}</p><h2>${L('Worklog Tuần','Week')} ${n}</h2></div>${badge(isWeekPopulated(w,app.currentLang))}</div><section class="fc-objectives"><h3>${L('Mục tiêu tuần','Weekly Objectives')}</h3>${prose(c.objectives)}</section><h3>${L('Bảng công việc','Daily Tasks')}</h3><div class="fc-table-scroll"><table><thead><tr>${[L('Thứ','Day'),L('Nội dung công việc','Task Description'),L('Bắt đầu','Start'),L('Hoàn thành','End'),L('Tham khảo','References')].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${(c.tasks||[]).map(t=>`<tr><td>${E(t.day)}</td><td>${prose(t.desc)}</td><td>${E(t.start)}</td><td>${E(t.end)}</td><td>${formatRefCell(t.ref)}</td></tr>`).join('')||`<tr><td colspan="5">${empty()}</td></tr>`}</tbody></table></div><section class="fc-outcomes"><h3>${L('Kết quả đạt được','Achievements & Outcomes')}</h3>${prose(c.achievements)}</section>${weekPager}</article></div>`;
 }
 function pagerNav(prev, next) {
  if (!prev && !next) return '';
@@ -147,6 +195,8 @@ function render(){
  document.getElementById('fc-mobile-nav').hidden=true;document.getElementById('fc-menu').setAttribute('aria-expanded','false');
  if(route==='blogs-posted'){blogs(version);return;}
  main.innerHTML=route==='cai-dat'?settings():route==='thong-tin'?overview():route==='worklog'?worklog():route==='proposal'?proposal():route==='events'?events():route==='workshop'?workshopView():route==='self-evaluation'?selfEvaluationView():route==='feedback'?feedbackView():heading('FCAJ',L('Dữ liệu được bảo toàn','Data preserved'))+`<p>${L('Các cơ chế sao lưu cũ vẫn được giữ nguyên.','Legacy backup mechanisms remain preserved.')}</p>`;
+ const wlFilter=main.querySelector('#fc-worklog-filter');
+ if(wlFilter)wlFilter.addEventListener('input',e=>main.querySelectorAll('.fc-worklog-row').forEach(r=>{r.hidden=!r.textContent.toLowerCase().includes(e.target.value.toLowerCase());}));
  if(!['cai-dat','blogs-posted'].includes(route)){
   const folders={'thong-tin':'content/','worklog':'content/1-Worklog/','proposal':'content/2-Proposal/','events':'content/4-EventParticipated/','workshop':'content/5-Workshop/','self-evaluation':'content/6-Self-evaluation/','feedback':'content/7-Feedback/'};
   let prefix=folders[route];

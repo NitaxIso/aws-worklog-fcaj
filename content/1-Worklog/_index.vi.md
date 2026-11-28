@@ -6,7 +6,12 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Trong trang này trình bày nhật ký công việc (Worklog) xuyên suốt **11 tuần** thực tập tại chương trình **AWS First Cloud AI Journey (FCAJ)** từ ngày **14/09/2026** đến ngày **30/11/2026**:
+Trang này tổng hợp **Nhật ký công việc (Worklog)** xuyên suốt **11 tuần** thực tập tại chương trình **AWS First Cloud AI Journey (FCAJ)** từ ngày **14/09/2026** đến ngày **30/11/2026**. Mỗi tuần đều được trình bày thống nhất gồm **Mục tiêu tuần**, **Bảng đầu việc hằng ngày kèm tài liệu tham khảo** và **Kết quả kỹ thuật đạt được**, đi qua 4 chặng chính:
+
+- **Chặng 1 (Tuần 1 – 3) — Nền tảng AWS & Mạng:** Thiết lập bảo mật tài khoản Free Tier, IAM Least Privilege, VPC Multi-AZ, EC2, Zero-SSH (SSM Session Manager), S3, EFS và RDS PostgreSQL.
+- **Chặng 2 (Tuần 4 – 6) — Bảo mật, Container & Độ sẵn sàng cao:** KMS, Secrets Manager, WAF, ACM, CloudTrail/GuardDuty, Docker/ECR/CodeBuild, ALB/ASG/CloudFront/CloudWatch và dự thảo Proposal.
+- **Chặng 3 (Tuần 7 – 9) — Xây dựng MediMind Clinical AI & 3 Blog Bảo mật:** Phát triển ứng dụng y tế lâm sàng (Gemini/RAG, OCR 8 bước, Google OAuth/OTP, Dinh dưỡng, Google Maps) và xuất bản 3 bài blog AWS.
+- **Chặng 4 (Tuần 10 – 11) — Cứng hóa CI/Security & Triển khai Multi-AZ:** Chuẩn hóa PR Quality Gate CI, Groq Multi-Key Failover, 95 tệp `pytest` và đồng bộ triển khai hạ tầng AWS Multi-AZ (`ap-southeast-1`).
 
 **Tuần 1:** [Onboarding, Thiết lập bảo mật tài khoản AWS Free Tier, IAM, Budgets & Triển khai trang báo cáo CI/CD](1.1-Week1/)
 
