@@ -1,7 +1,7 @@
 ---
 report_key: "blogEntries"
 report_language: "en"
-report_fields: {"title":"AMAZON GUARDDUTY – HOW DOES AWS AUTOMATICALLY DETECT SECURITY THREATS?","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQDGLYCjpXbcQoKPxQ3l6y2XAQkqsuCEFT_eDAjJ7WGbbn8?e=cKqslP","summary":"Summary: Amazon GuardDuty analyzes logs to detect threats, generates findings, and supports automated response through Amazon EventBridge and AWS Lambda.","content":""}
+report_fields: {"title":"AMAZON GUARDDUTY – HOW DOES AWS AUTOMATICALLY DETECT SECURITY THREATS?","date":"","url":"https://www.facebook.com/groups/660548818043427/?multi_permalinks=2322981368466822","summary":"Summary: Amazon GuardDuty analyzes logs to detect threats, generates findings, and supports automated response through Amazon EventBridge and AWS Lambda.","content":""}
 report_index: 0
 report_shared: {"num":1}
 title: "AMAZON GUARDDUTY – HOW DOES AWS AUTOMATICALLY DETECT SECURITY THREATS?"
@@ -79,5 +79,7 @@ Amazon GuardDuty addresses the bottleneck in big-data analysis by applying Machi
 ![Architecture diagram](images/guardduty-architecture.png)
 
 ### Publication evidence on AWS Study Group VN
+
+**Published post on Facebook (AWS Study Group VN):** [View original post on Facebook](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2322981368466822)
 
 ![Publication evidence of Amazon GuardDuty article on AWS Study Group VN](images/guardduty-aws-study-group-post.jpg)

@@ -1,7 +1,7 @@
 ---
 report_key: "blogEntries"
 report_language: "vi"
-report_fields: {"title":"AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza","summary":"Tóm tắt: AWS End User Messaging Notify hỗ trợ OTP qua SMS/Voice với danh tính gửi được quản lý tại các thị trường hỗ trợ; bài viết đề cập SMS Protect, giới hạn tốc độ, thời hạn OTP và yêu cầu tuân thủ.","content":""}
+report_fields: {"title":"AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG","date":"","url":"https://www.facebook.com/groups/660548818043427?multi_permalinks=2336184667146492","summary":"Tóm tắt: AWS End User Messaging Notify hỗ trợ OTP qua SMS/Voice với danh tính gửi được quản lý tại các thị trường hỗ trợ; bài viết đề cập SMS Protect, giới hạn tốc độ, thời hạn OTP và yêu cầu tuân thủ.","content":""}
 report_index: 2
 report_shared: {"num":3}
 title: "AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG"
@@ -100,5 +100,7 @@ Tuy nhiên, trước khi đưa vào production, doanh nghiệp vẫn cần đán
 ![Sơ đồ kiến trúc](images/notify-otp-architecture.png)
 
 ### Minh chứng đăng tải trên AWS Study Group VN
+
+**Bài viết đã đăng trên Facebook (AWS Study Group VN):** [Xem bài viết gốc trên Facebook](https://www.facebook.com/groups/660548818043427?multi_permalinks=2336184667146492)
 
 ![Minh chứng đăng tải bài viết AWS End User Messaging Notify trên AWS Study Group VN](images/notify-aws-study-group-post.jpg)

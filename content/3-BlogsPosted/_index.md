@@ -6,6 +6,6 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-* **3.1.** [AMAZON GUARDDUTY – AWS PHÁT HIỆN MỐI ĐE DỌA BẢO MẬT TỰ ĐỘNG NHƯ THẾ NÀO?](3.1-Blog1/) — [OneDrive](https://1drv.ms/w/c/b0f7e1f2c77d799c/IQDGLYCjpXbcQoKPxQ3l6y2XAQkqsuCEFT_eDAjJ7WGbbn8?e=cKqslP)
-* **3.2.** [AWS CLOUDTRAIL – AWS GHI LẠI MỌI HÀNH ĐỘNG TRONG TÀI KHOẢN NHƯ THẾ NÀO?](3.2-Blog2/) — [OneDrive](https://1drv.ms/w/c/b0f7e1f2c77d799c/IQANtZk0Ub8DSYDaoiFIAGCDAZJjVecLEt7lWJ3r-zDSJZ4?e=ld5YUt)
-* **3.3.** [AWS END USER MESSAGING NOTIFY – GỬI OTP TRONG VÀI PHÚT, KHÔNG CẦN ĐĂNG KÝ SỐ GỬI RIÊNG](3.3-Blog3/) — [OneDrive](https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza)
+* **3.1.** [AMAZON GUARDDUTY – HOW DOES AWS AUTOMATICALLY DETECT SECURITY THREATS?](3.1-Blog1/) — [Facebook Post (AWS Study Group VN)](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2322981368466822)
+* **3.2.** [AWS CLOUDTRAIL – HOW DOES AWS RECORD EVERY ACTION IN YOUR ACCOUNT?](3.2-Blog2/) — [Facebook Post (AWS Study Group VN)](https://www.facebook.com/groups/660548818043427?multi_permalinks=2329229881175304)
+* **3.3.** [AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER](3.3-Blog3/) — [Facebook Post (AWS Study Group VN)](https://www.facebook.com/groups/660548818043427?multi_permalinks=2336184667146492)

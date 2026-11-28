@@ -1,7 +1,7 @@
 ---
 report_key: "blogEntries"
 report_language: "en"
-report_fields: {"title":"AWS CLOUDTRAIL – HOW DOES AWS RECORD EVERY ACTION IN YOUR ACCOUNT?","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQANtZk0Ub8DSYDaoiFIAGCDAZJjVecLEt7lWJ3r-zDSJZ4?e=ld5YUt","summary":"Summary: AWS CloudTrail records API activity for auditing, including management events and data events; trails store logs in Amazon S3, and CloudTrail Lake supports queries for compliance.","content":""}
+report_fields: {"title":"AWS CLOUDTRAIL – HOW DOES AWS RECORD EVERY ACTION IN YOUR ACCOUNT?","date":"","url":"https://www.facebook.com/groups/660548818043427?multi_permalinks=2329229881175304","summary":"Summary: AWS CloudTrail records API activity for auditing, including management events and data events; trails store logs in Amazon S3, and CloudTrail Lake supports queries for compliance.","content":""}
 report_index: 1
 report_shared: {"num":2}
 title: "AWS CLOUDTRAIL – HOW DOES AWS RECORD EVERY ACTION IN YOUR ACCOUNT?"
@@ -82,5 +82,7 @@ Combine CloudTrail with **IAM** (permission control) and **GuardDuty** (anomaly 
 ![Architecture diagram](images/cloudtrail-architecture.png)
 
 ### Publication evidence on AWS Study Group VN
+
+**Published post on Facebook (AWS Study Group VN):** [View original post on Facebook](https://www.facebook.com/groups/660548818043427?multi_permalinks=2329229881175304)
 
 ![Publication evidence of AWS CloudTrail article on AWS Study Group VN](images/cloudtrail-aws-study-group-post.jpg)

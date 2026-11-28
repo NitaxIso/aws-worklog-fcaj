@@ -1,7 +1,7 @@
 ---
 report_key: "blogEntries"
 report_language: "vi"
-report_fields: {"title":"AMAZON GUARDDUTY – AWS PHÁT HIỆN MỐI ĐE DỌA BẢO MẬT TỰ ĐỘNG NHƯ THẾ NÀO?","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQDGLYCjpXbcQoKPxQ3l6y2XAQkqsuCEFT_eDAjJ7WGbbn8?e=cKqslP","summary":"Tóm tắt: Amazon GuardDuty phân tích log để phát hiện mối đe dọa, tạo findings và hỗ trợ phản ứng tự động thông qua Amazon EventBridge và AWS Lambda.","content":""}
+report_fields: {"title":"AMAZON GUARDDUTY – AWS PHÁT HIỆN MỐI ĐE DỌA BẢO MẬT TỰ ĐỘNG NHƯ THẾ NÀO?","date":"","url":"https://www.facebook.com/groups/660548818043427/?multi_permalinks=2322981368466822","summary":"Tóm tắt: Amazon GuardDuty phân tích log để phát hiện mối đe dọa, tạo findings và hỗ trợ phản ứng tự động thông qua Amazon EventBridge và AWS Lambda.","content":""}
 report_index: 0
 report_shared: {"num":1}
 title: "AMAZON GUARDDUTY – AWS PHÁT HIỆN MỐI ĐE DỌA BẢO MẬT TỰ ĐỘNG NHƯ THẾ NÀO?"
@@ -79,5 +79,7 @@ Amazon GuardDuty giải quyết nút thắt cổ chai trong phân tích dữ li�
 ![Sơ đồ kiến trúc](images/guardduty-architecture.png)
 
 ### Minh chứng đăng tải trên AWS Study Group VN
+
+**Bài viết đã đăng trên Facebook (AWS Study Group VN):** [Xem bài viết gốc trên Facebook](https://www.facebook.com/groups/660548818043427/?multi_permalinks=2322981368466822)
 
 ![Minh chứng đăng tải bài viết Amazon GuardDuty trên AWS Study Group VN](images/guardduty-aws-study-group-post.jpg)

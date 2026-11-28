@@ -1,7 +1,7 @@
 ---
 report_key: "blogEntries"
 report_language: "vi"
-report_fields: {"title":"AWS CLOUDTRAIL – AWS GHI LẠI MỌI HÀNH ĐỘNG TRONG TÀI KHOẢN NHƯ THẾ NÀO?","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQANtZk0Ub8DSYDaoiFIAGCDAZJjVecLEt7lWJ3r-zDSJZ4?e=ld5YUt","summary":"Tóm tắt: AWS CloudTrail ghi nhận hoạt động API để kiểm toán, gồm management events và data events; trails lưu vào Amazon S3 và CloudTrail Lake hỗ trợ truy vấn phục vụ tuân thủ.","content":""}
+report_fields: {"title":"AWS CLOUDTRAIL – AWS GHI LẠI MỌI HÀNH ĐỘNG TRONG TÀI KHOẢN NHƯ THẾ NÀO?","date":"","url":"https://www.facebook.com/groups/660548818043427?multi_permalinks=2329229881175304","summary":"Tóm tắt: AWS CloudTrail ghi nhận hoạt động API để kiểm toán, gồm management events và data events; trails lưu vào Amazon S3 và CloudTrail Lake hỗ trợ truy vấn phục vụ tuân thủ.","content":""}
 report_index: 1
 report_shared: {"num":2}
 title: "AWS CLOUDTRAIL – AWS GHI LẠI MỌI HÀNH ĐỘNG TRONG TÀI KHOẢN NHƯ THẾ NÀO?"
@@ -82,5 +82,7 @@ Kết hợp CloudTrail với **IAM** (kiểm soát quyền) và **GuardDuty** (p
 ![Sơ đồ kiến trúc](images/cloudtrail-architecture.png)
 
 ### Minh chứng đăng tải trên AWS Study Group VN
+
+**Bài viết đã đăng trên Facebook (AWS Study Group VN):** [Xem bài viết gốc trên Facebook](https://www.facebook.com/groups/660548818043427?multi_permalinks=2329229881175304)
 
 ![Minh chứng đăng tải bài viết AWS CloudTrail trên AWS Study Group VN](images/cloudtrail-aws-study-group-post.jpg)

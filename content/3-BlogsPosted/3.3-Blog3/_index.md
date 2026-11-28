@@ -1,7 +1,7 @@
 ---
 report_key: "blogEntries"
 report_language: "en"
-report_fields: {"title":"AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER","date":"","url":"https://1drv.ms/w/c/b0f7e1f2c77d799c/IQAPyphz-uwZRar_iN0SDkmLAbw84B65MQLlPHdUTEXavBA?e=Xk3pza","summary":"Summary: AWS End User Messaging Notify supports OTPs via SMS/Voice with managed sender identities in supported markets; the article discusses SMS Protect, rate limits, OTP expiration, and compliance requirements.","content":""}
+report_fields: {"title":"AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER","date":"","url":"https://www.facebook.com/groups/660548818043427?multi_permalinks=2336184667146492","summary":"Summary: AWS End User Messaging Notify supports OTPs via SMS/Voice with managed sender identities in supported markets; the article discusses SMS Protect, rate limits, OTP expiration, and compliance requirements.","content":""}
 report_index: 2
 report_shared: {"num":3}
 title: "AWS END USER MESSAGING NOTIFY – SEND OTPS IN MINUTES WITHOUT REGISTERING A DEDICATED SENDING NUMBER"
@@ -100,5 +100,7 @@ However, before production deployment, businesses still need to assess actual co
 ![Architecture diagram](images/notify-otp-architecture.png)
 
 ### Publication evidence on AWS Study Group VN
+
+**Published post on Facebook (AWS Study Group VN):** [View original post on Facebook](https://www.facebook.com/groups/660548818043427?multi_permalinks=2336184667146492)
 
 ![Publication evidence of AWS End User Messaging Notify article on AWS Study Group VN](images/notify-aws-study-group-post.jpg)
