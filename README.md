@@ -96,16 +96,16 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 
 ### Lộ trình thực hành (`5.1` → `5.8`)
 
-| Chương | Các bước thực hiện | Trạng thái |
-| :--- | :--- | :---: |
-| **5.1. Tổng quan & Kiến trúc** | Bài toán lâm sàng, 5 phân hệ MediMind, kiến trúc AWS VPC 3 tầng (`10.0.0.0/16`) & dự toán chi phí (`~$16.86` demo · `$207.28` live · `$228.76` Multi-AZ) | ✅ Hoàn thành |
-| **5.2. Các bước chuẩn bị** | Chọn Region `ap-southeast-1`, xác thực AWS CLI trên CloudShell & chuẩn bị nhánh `main` + khóa API | ✅ Hoàn thành |
-| **5.3. Hạ tầng AWS 3 Tầng Multi-AZ** | 9 bước tuần tự: VPC & 6 Subnets → IGW/NAT/Route Tables → 3 SG lồng nhau → IAM Role → RDS PostgreSQL 16.16 → S3 Backup → 3 Secrets Manager → S3 Gateway Endpoint → 2 NAT Gateways (Dual-AZ) | ✅ Hoàn thành |
-| **5.4. Đóng gói & Triển khai Multi-AZ** | 9 bước tuần tự: ECR & CodeBuild → Private EC2 + EBS `20 GB` → SSM Session Manager & Auto-RAG → ALB/TG → AWS WAF (4 luật) → CloudFront HTTPS → Amazon EFS Dual-AZ → Golden AMI/Launch Template/ASG → Scale `2/2 Healthy` Multi-AZ | ✅ Hoàn thành |
-| **5.5. Vận hành, Chi phí & Kiểm thử Live** | 5 bước: CloudWatch Logs (14 ngày) & SNS → 3 Metric Alarms (EC2/ALB/RDS) → AWS Budgets `$20/tháng` → Kiểm thử Live `/health`, `/ready` & AWS WAF chặn SQLi (`403 BLOCK`) → Kiểm thử Cờ Đỏ lâm sàng | ✅ Hoàn thành |
-| **5.6. Dọn dẹp tài nguyên** | 5 bước AWS Console + CLI đầy đủ theo thứ tự phụ thuộc (đưa chi phí về `$0.00/ngày`, sẵn sàng chạy sau khi hoàn tất bảo vệ live) | ✅ Hoàn thành |
-| **5.7. Minh chứng sản phẩm chạy thực tế** | Live HTTPS CloudFront, Video Demo YouTube nhúng trực tiếp (`vF3kyvuShqo`), repo GitHub, Calculator & ảnh kiểm chứng thực tế | ✅ Hoàn thành |
-| **5.8. Hướng phát triển tương lai** | Mở rộng tính năng người dùng, xây dựng Hybrid Model đọc OCR giảm độ trễ & tăng độ chính xác, nâng cấp AWS (ECS Fargate, SQS, Route 53 + ACM, RDS Multi-AZ) | ✅ Hoàn thành |
+| Chương | Các bước thực hiện |
+| :--- | :--- |
+| **5.1. Tổng quan & Kiến trúc** | Bài toán lâm sàng, 5 phân hệ MediMind, kiến trúc AWS VPC 3 tầng (`10.0.0.0/16`) & dự toán chi phí (`~$16.86` demo · `$207.28` live · `$228.76` Multi-AZ) |
+| **5.2. Các bước chuẩn bị** | Chọn Region `ap-southeast-1`, xác thực AWS CLI trên CloudShell & chuẩn bị nhánh `main` + khóa API |
+| **5.3. Hạ tầng AWS 3 Tầng Multi-AZ** | 9 bước tuần tự: VPC & 6 Subnets → IGW/NAT/Route Tables → 3 SG lồng nhau → IAM Role → RDS PostgreSQL 16.16 → S3 Backup → 3 Secrets Manager → S3 Gateway Endpoint → 2 NAT Gateways (Dual-AZ) |
+| **5.4. Đóng gói & Triển khai Multi-AZ** | 9 bước tuần tự: ECR & CodeBuild → Private EC2 + EBS `20 GB` → SSM Session Manager & Auto-RAG → ALB/TG → AWS WAF (4 luật) → CloudFront HTTPS → Amazon EFS Dual-AZ → Golden AMI/Launch Template/ASG → Scale `2/2 Healthy` Multi-AZ |
+| **5.5. Vận hành, Chi phí & Kiểm thử Live** | 5 bước: CloudWatch Logs (14 ngày) & SNS → 3 Metric Alarms (EC2/ALB/RDS) → AWS Budgets `$20/tháng` → Kiểm thử Live `/health`, `/ready` & AWS WAF chặn SQLi (`403 BLOCK`) → Kiểm thử Cờ Đỏ lâm sàng |
+| **5.6. Dọn dẹp tài nguyên** | 5 bước AWS Console + CLI đầy đủ theo thứ tự phụ thuộc (đưa chi phí về `$0.00/ngày`, sẵn sàng chạy sau khi hoàn tất bảo vệ live) |
+| **5.7. Minh chứng sản phẩm chạy thực tế** | Live HTTPS CloudFront, Video Demo YouTube nhúng trực tiếp (`vF3kyvuShqo`), repo GitHub, Calculator & ảnh kiểm chứng thực tế |
+| **5.8. Hướng phát triển tương lai** | Mở rộng tính năng người dùng, xây dựng Hybrid Model đọc OCR giảm độ trễ & tăng độ chính xác, nâng cấp AWS (ECS Fargate, SQS, Route 53 + ACM, RDS Multi-AZ) |
 
 ---
 
