@@ -118,6 +118,6 @@ assert.equal(vm.runInContext('app.data.workshopChapters.length',context),7,'Work
 for (const [lang, expected] of [['vi','07 CHƯƠNG WORKSHOP'],['en','7 WORKSHOP CHAPTERS']]) {
  vm.runInContext(`app.currentLang='${lang}';app.currentRoute='workshop/5.7'`,context);
  const ws57=context.portCheck.evaluation();
- assert.ok(ws57.includes(expected)&&ws57.includes('kbFEEDeEY2I')&&ws57.includes('d2typ9pphzk4as.cloudfront.net'),'Workshop 5.7 ('+lang+') renders 7-chapter sidebar, YouTube demo embed, and live HTTPS link');
+ assert.ok(ws57.includes(expected)&&ws57.includes('vF3kyvuShqo')&&ws57.includes('d2typ9pphzk4as.cloudfront.net'),'Workshop 5.7 ('+lang+') renders 7-chapter sidebar, YouTube demo embed, and live HTTPS link');
 }
 })().catch(e=>{console.error(e);process.exitCode=1;});
