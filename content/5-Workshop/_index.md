@@ -23,6 +23,6 @@ Step-by-step hands-on guide to deploying **MediMind Clinical AI** on a **3-tier 
 | **5.3** | [3-Tier Multi-AZ AWS Infrastructure (9 steps: VPC → 2 NAT GWs & S3 Endpoint)](5.3-AWS-Infrastructure/) | ✅ Completed |
 | **5.4** | [Containerization, EFS & Dual-AZ Auto Scaling (9 steps: ECR → 2/2 Healthy)](5.4-Deploy-MediMind/) | ✅ Completed |
 | **5.5** | [CloudWatch Operations, Cost Governance & Live Validation (5 steps)](5.5-Operations/) | ✅ Completed |
-| **5.6** | [Clean up AWS Resources (Runbook ready, deferred until after live defense)](5.6-Cleanup/) | ⏳ Pending |
+| **5.6** | [Clean up AWS Resources (Complete AWS Console & CLI Teardown Guide)](5.6-Cleanup/) | ✅ Completed |
 | **5.7** | [Live Product Proof (Production HTTPS & YouTube Demo Video)](5.7-Live-Demo/) | ✅ Completed |
 | **5.8** | [Future Enhancements (Features, Hybrid OCR & AWS Upgrades)](5.8-Future-Enhancements/) | ✅ Completed |

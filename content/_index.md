@@ -15,7 +15,7 @@ chapter: false
 
 &emsp; **Student ID:** SE190809
 
-&emsp; **Class:** FCAJ-FPT-SEASON04
+&emsp; **Class:** CBT_TEAM
 
 &emsp; **Phone Number:** 0347047101
 

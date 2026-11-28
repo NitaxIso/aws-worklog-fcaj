@@ -97,9 +97,9 @@ assert.equal((fbVi.match(/<article class="fc-panel">/g)||[]).length,8,'Feedback 
 assert.ok(fbVi.includes('Điều cần cải thiện')&&fbVi.includes('Mức độ hài lòng & Giới thiệu')&&!fbVi.includes('Điều tâm đắc nhất')&&!fbVi.includes('Chia sẻ với cộng đồng')&&!fbVi.includes('Đề xuất cải thiện')&&!fbVi.includes('Tiếp tục đồng hành')&&!fbVi.includes('Chia sẻ khác'),'Removed feedback cards are absent and Satisfaction & Recommendation is present');
 
 vm.runInContext("app.currentLang='vi'",context);
-assert.ok(context.portCheck.overview().includes('FCAJ-FPT-SEASON04')&&context.portCheck.overview().includes('<dt>Lớp</dt>'),'Overview displays VI Class field');
+assert.ok(context.portCheck.overview().includes('CBT_TEAM')&&context.portCheck.overview().includes('<dt>Lớp</dt>'),'Overview displays VI Class field');
 vm.runInContext("app.currentLang='en'",context);
-assert.ok(context.portCheck.overview().includes('FCAJ-FPT-SEASON04')&&context.portCheck.overview().includes('<dt>Class</dt>'),'Overview displays EN Class field');
+assert.ok(context.portCheck.overview().includes('CBT_TEAM')&&context.portCheck.overview().includes('<dt>Class</dt>'),'Overview displays EN Class field');
 
 assert.equal(vm.runInContext('app.data.eventEntries.length',context),4,'Report includes 4 events');
 vm.runInContext("app.currentLang='vi';app.currentRoute='events/event-3'",context);
