@@ -80,9 +80,9 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 | Proposal | `content/2-Proposal/` | Đề xuất dự án |
 | Blog | `content/3-BlogsPosted/` | Bài viết, tham khảo và sơ đồ |
 | Events | `content/4-EventParticipated/` | Nội dung và minh chứng sự kiện |
-| Workshop | `content/5-Workshop/` | Các bước triển khai thực tế MediMind Clinical AI trên AWS (`5.1–5.4` hoàn thành; `5.5–5.6` để trống) |
-| Evaluation | `content/6-Self-evaluation/` | Tự đánh giá |
-| Feedback | `content/7-Feedback/` | Phản hồi chương trình |
+| Workshop | `content/5-Workshop/` | Đủ 7 chương chuẩn FCAJ triển khai MediMind Clinical AI trên AWS (`5.1–5.5` & `5.7` hoàn thành; `5.6` đã chuẩn bị đủ hướng dẫn Console + CLI, chờ chạy sau bảo vệ) |
+| Evaluation | `content/6-Self-evaluation/` | Tự đánh giá (12 tiêu chí) |
+| Feedback | `content/7-Feedback/` | Phản hồi chương trình (8 mục) |
 
 ---
 
@@ -90,18 +90,21 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 
 - **Trang Workshop chi tiết trên Web:** https://nitaxiso.github.io/aws-worklog-fcaj/#/workshop
 - **Ứng dụng MediMind Clinical AI đang chạy Live HTTPS:** https://d2typ9pphzk4as.cloudfront.net
+- **Video Demo Live (YouTube):** https://www.youtube.com/watch?v=vF3kyvuShqo
 - **Kho mã nguồn triển khai (`main`):** https://github.com/MediMind-Clinical-AI/chatbot_medical
+- **Dự toán chi phí chính thức (13 dịch vụ):** [AWS Pricing Calculator ($228.76/tháng)](https://calculator.aws/#/estimate?id=ec26a26022ee93e0eb9785a0048f4dca71eb6fb3)
 
-### Lộ trình thực hành theo từng bước (`5.1` → `5.6`)
+### Lộ trình thực hành theo 7 chương chuẩn FCAJ (`5.1` → `5.7`)
 
 | Chương | Các bước thực hiện | Trạng thái |
 | :--- | :--- | :---: |
-| **5.1. Tổng quan & Kiến trúc** | Bài toán lâm sàng, 5 phân hệ MediMind, kiến trúc AWS VPC 3 tầng (`10.0.0.0/16`) & dự toán chi phí (`~$16.86/tháng`) | ✅ Hoàn thành |
+| **5.1. Tổng quan & Kiến trúc** | Bài toán lâm sàng, 5 phân hệ MediMind, kiến trúc AWS VPC 3 tầng (`10.0.0.0/16`) & dự toán chi phí (`~$16.86` demo · `$207.28` live · `$228.76` Multi-AZ) | ✅ Hoàn thành |
 | **5.2. Các bước chuẩn bị** | Chọn Region `ap-southeast-1`, xác thực AWS CLI trên CloudShell & chuẩn bị nhánh `main` + khóa API | ✅ Hoàn thành |
-| **5.3. Hạ tầng AWS 3 Tầng** | 7 bước tuần tự: VPC & 6 Subnets → IGW/NAT/Route Tables → 3 SG lồng nhau → IAM Role → RDS PostgreSQL 16.16 → S3 Backup → 3 Secrets Manager | ✅ Hoàn thành |
-| **5.4. Đóng gói & Triển khai** | 6 bước tuần tự: ECR & CodeBuild (`333.87 MB`) → Private EC2 + EBS `20 GB` → SSM Session Manager & Auto-RAG → ALB/TG (`1 Healthy`) → AWS WAF (4 luật) → CloudFront HTTPS | ✅ Hoàn thành |
-| **5.5. Kiểm thử & Đánh giá** | Kiểm thử thực tế trên giao diện web & đánh giá chất lượng | ⏳ Chưa thực hiện *(để trống)* |
-| **5.6. Dọn dẹp tài nguyên** | Xóa sạch tài nguyên AWS sau khi hoàn tất demo/nghiệm thu | ⏳ Chưa thực hiện *(để trống)* |
+| **5.3. Hạ tầng AWS 3 Tầng Multi-AZ** | 9 bước tuần tự: VPC & 6 Subnets → IGW/NAT/Route Tables → 3 SG lồng nhau → IAM Role → RDS PostgreSQL 16.16 → S3 Backup → 3 Secrets Manager → S3 Gateway Endpoint → 2 NAT Gateways (Dual-AZ) | ✅ Hoàn thành |
+| **5.4. Đóng gói & Triển khai Multi-AZ** | 9 bước tuần tự: ECR & CodeBuild → Private EC2 + EBS `20 GB` → SSM Session Manager & Auto-RAG → ALB/TG → AWS WAF (4 luật) → CloudFront HTTPS → Amazon EFS Dual-AZ → Golden AMI/Launch Template/ASG → Scale `2/2 Healthy` Multi-AZ | ✅ Hoàn thành |
+| **5.5. Vận hành, Chi phí & Kiểm thử Live** | 5 bước: CloudWatch Logs (14 ngày) & SNS → 3 Metric Alarms (EC2/ALB/RDS) → AWS Budgets `$20/tháng` → Kiểm thử Live `/health`, `/ready` & AWS WAF chặn SQLi (`403 BLOCK`) → Kiểm thử Cờ Đỏ lâm sàng | ✅ Hoàn thành |
+| **5.6. Dọn dẹp tài nguyên** | 5 bước Console + CLI đầy đủ theo thứ tự phụ thuộc (đưa chi phí về `$0.00/ngày`), chờ thực thi sau khi hoàn tất bảo vệ live | ⏳ Chưa thực hiện *(sẵn sàng)* |
+| **5.7. Minh chứng sản phẩm chạy thực tế** | Live HTTPS CloudFront, Video Demo YouTube nhúng trực tiếp (`vF3kyvuShqo`), repo GitHub, Calculator & ảnh kiểm chứng thực tế | ✅ Hoàn thành |
 
 ---
 
@@ -120,7 +123,7 @@ Toàn bộ hệ thống cô lập theo 3 tầng mạng (`Public` → `Private Ap
 | :---: | :---: |
 | ![Chọn Region ap-southeast-1](static/images/5-Workshop/5.2-Prerequisite/01-region.png) | ![AWS CLI Identity](static/images/5-Workshop/5.2-Prerequisite/02-aws-identity.png) |
 
-### 5.3. Khởi tạo Hạ tầng AWS 3 Tầng (7 Bước tuần tự)
+### 5.3. Khởi tạo Hạ tầng AWS 3 Tầng Multi-AZ (9 Bước tuần tự)
 
 1. **Bước 5.3.1 – 5.3.2:** Khởi tạo `medimind-vpc` (`10.0.0.0/16`), **6 Subnets** (`Public`, `Private App`, `Private DB` qua `1a`/`1b`), `medimind-igw`, `medimind-nat-gw` và **3 Route Tables**.
 2. **Bước 5.3.3:** Tạo **3 Security Groups lồng nhau** (`sg-medimind-alb` → `sg-medimind-ec2 :8000` không mở SSH 22 → `sg-medimind-rds :5432`).
@@ -128,6 +131,7 @@ Toàn bộ hệ thống cô lập theo 3 tầng mạng (`Public` → `Private Ap
 4. **Bước 5.3.5:** Khởi tạo **Amazon RDS PostgreSQL 16.16** (`medimind-pg-db`, `db.t4g.micro`, `20 GiB gp3` mã hóa KMS, `Public access: No`).
 5. **Bước 5.3.6:** Tạo **Amazon S3 Backup Bucket** bật Block Public Access, Versioning & Lifecycle (`30d Standard-IA` → `90d Glacier`).
 6. **Bước 5.3.7:** Khởi tạo **3 nhóm AWS Secrets Manager** (`medimind/app-db`, `medimind/auth-otp`, `medimind/ai-providers`).
+7. **Bước 5.3.8 – 5.3.9:** Tạo **S3 Gateway VPC Endpoint** (miễn phí `$0` lưu lượng nội bộ) và bổ sung **NAT Gateway thứ 2** tại `Public Subnet B` (Dual-AZ).
 
 | Bước 5.3.1–5.3.2 — VPC Resource Map (6 Subnets, 3 RT) | Bước 5.3.3 — 3 Security Groups lồng nhau |
 | :---: | :---: |
@@ -145,14 +149,15 @@ Toàn bộ hệ thống cô lập theo 3 tầng mạng (`Public` → `Private Ap
 | :---: |
 | ![Secrets Manager](static/images/5-Workshop/5.3-AWS-Infrastructure/08-secrets-manager.png) |
 
-### 5.4. Đóng gói Container & Triển khai MediMind AI (6 Bước tuần tự)
+### 5.4. Đóng gói Container & Triển khai MediMind AI Multi-AZ (9 Bước tuần tự)
 
 1. **Bước 5.4.1:** Tạo kho **Amazon ECR** `medimind-clinical-ai` & chạy **AWS CodeBuild** build từ nhánh `main` cho image `v1.0.0` (`333.87 MB`).
 2. **Bước 5.4.2:** Khởi tạo **Private EC2** (`medimind-app-server`, `t3.small`, `10.0.11.95`, không Public IP) + ổ **EBS `20 GB gp3`** mã hóa KMS.
 3. **Bước 5.4.3:** Kết nối **SSM Session Manager**, gắn EBS vào `/mnt/medimind-data`, nạp 3 Secrets vào `/etc/medimind.env` (`chmod 600`) và chạy Docker container tự nạp 364 tài liệu RAG (`/health` ok, `/ready` ready).
-4. **Bước 5.4.4:** Tạo **Target Group `medimind-tg`** (`1 Healthy`) & **ALB `medimind-alb`** (`Active` trên 2 AZ).
+4. **Bước 5.4.4:** Tạo **Target Group `medimind-tg`** & **ALB `medimind-alb`** (`Active` trên 2 AZ).
 5. **Bước 5.4.5:** Tạo **AWS WAF `medimind-edge-waf`** (`us-east-1`, 4 luật bảo vệ, loại trừ `SizeRestrictions_BODY` để tải ảnh OCR).
 6. **Bước 5.4.6:** Khởi tạo **CloudFront `E3FNAGSNUILKRW`** cấp HTTPS live tại **https://d2typ9pphzk4as.cloudfront.net** và đồng bộ Google OAuth/CORS.
+7. **Bước 5.4.7 – 5.4.9:** Gắn **Amazon EFS Dual-AZ** (`medimind-shared-efs`), đóng gói **Golden AMI & Launch Template**, mở rộng **Auto Scaling Group (`medimind-asg`)** đạt **`2/2 Healthy`** trên 2 AZ độc lập.
 
 | Bước 5.4.1 — Amazon ECR `v1.0.0` (`333.87 MB`) | Bước 5.4.2 — Private EC2 `3/3 checks passed` |
 | :---: | :---: |
@@ -166,4 +171,4 @@ Toàn bộ hệ thống cô lập theo 3 tầng mạng (`Public` → `Private Ap
 | :---: | :---: |
 | ![AWS WAF 4 Rules](static/images/5-Workshop/5.4-Deploy-MediMind/13-waf-rules.png) | ![CloudFront Deployed](static/images/5-Workshop/5.4-Deploy-MediMind/14-cloudfront-route53.png) |
 
-> **Mục 5.5 (Kiểm thử & Đánh giá)** và **Mục 5.6 (Dọn dẹp tài nguyên)** hiện đang để trống để bổ sung sau khi hoàn tất buổi nghiệm thu & demo thực tế.
+> **Trạng thái các chương 5.5 – 5.7:** Chương **5.5 (Vận hành, Chi phí & Kiểm thử Live)** và **5.7 (Minh chứng Live HTTPS & Video Demo YouTube)** đã hoàn thành đầy đủ; chương **5.6 (Dọn dẹp tài nguyên)** đã chuẩn bị trọn bộ hướng dẫn AWS Console + CLI để chạy ngay sau khi kết thúc bảo vệ live. Xem trọn bộ tại https://nitaxiso.github.io/aws-worklog-fcaj/#/workshop.
