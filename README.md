@@ -90,7 +90,7 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 
 - **Trang Workshop chi tiết trên Web:** https://nitaxiso.github.io/aws-worklog-fcaj/#/workshop
 - **Ứng dụng MediMind Clinical AI đang chạy Live HTTPS:** https://d2typ9pphzk4as.cloudfront.net
-- **Kho mã nguồn triển khai (`main`):** https://github.com/khiemdong2005/chatbot_medical
+- **Kho mã nguồn triển khai (`main`):** https://github.com/MediMind-Clinical-AI/chatbot_medical
 
 ### Lộ trình thực hành theo từng bước (`5.1` → `5.6`)
 

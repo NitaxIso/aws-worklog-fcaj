@@ -1898,6 +1898,42 @@ button, a, input {
   line-height: 1.55;
 }
 
+.fc-ws-video {
+  margin: 14px 0 18px;
+  border: 1px solid var(--fc-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--fc-card);
+}
+
+.fc-ws-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+}
+
+.fc-ws-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.fc-ws-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-top: 1px solid var(--fc-line-soft);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fc-body);
+}
+
 .fc-notice {
   padding: 16px 20px;
   margin-bottom: 24px;
