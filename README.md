@@ -80,7 +80,7 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 | Proposal | `content/2-Proposal/` | Đề xuất dự án |
 | Blog | `content/3-BlogsPosted/` | Bài viết, tham khảo và sơ đồ |
 | Events | `content/4-EventParticipated/` | Nội dung và minh chứng sự kiện |
-| Workshop | `content/5-Workshop/` | Đủ 7 chương chuẩn FCAJ triển khai MediMind Clinical AI trên AWS (`5.1–5.5` & `5.7` hoàn thành; `5.6` đã chuẩn bị đủ hướng dẫn Console + CLI, chờ chạy sau bảo vệ) |
+| Workshop | `content/5-Workshop/` | Đủ 7 mục chuẩn FCAJ + mục `5.8` Hướng phát triển tương lai (`5.1–5.5`, `5.7–5.8` hoàn thành; `5.6` đã chuẩn bị đủ hướng dẫn Console + CLI, chờ chạy sau bảo vệ) |
 | Evaluation | `content/6-Self-evaluation/` | Tự đánh giá (12 tiêu chí) |
 | Feedback | `content/7-Feedback/` | Phản hồi chương trình (8 mục) |
 
@@ -94,7 +94,7 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 - **Kho mã nguồn triển khai (`main`):** https://github.com/MediMind-Clinical-AI/chatbot_medical
 - **Dự toán chi phí chính thức (13 dịch vụ):** [AWS Pricing Calculator ($228.76/tháng)](https://calculator.aws/#/estimate?id=ec26a26022ee93e0eb9785a0048f4dca71eb6fb3)
 
-### Lộ trình thực hành theo 7 chương chuẩn FCAJ (`5.1` → `5.7`)
+### Lộ trình thực hành (`5.1` → `5.8`)
 
 | Chương | Các bước thực hiện | Trạng thái |
 | :--- | :--- | :---: |
@@ -105,6 +105,7 @@ Cây trên thể hiện các thành phần chính, không liệt kê toàn bộ 
 | **5.5. Vận hành, Chi phí & Kiểm thử Live** | 5 bước: CloudWatch Logs (14 ngày) & SNS → 3 Metric Alarms (EC2/ALB/RDS) → AWS Budgets `$20/tháng` → Kiểm thử Live `/health`, `/ready` & AWS WAF chặn SQLi (`403 BLOCK`) → Kiểm thử Cờ Đỏ lâm sàng | ✅ Hoàn thành |
 | **5.6. Dọn dẹp tài nguyên** | 5 bước Console + CLI đầy đủ theo thứ tự phụ thuộc (đưa chi phí về `$0.00/ngày`), chờ thực thi sau khi hoàn tất bảo vệ live | ⏳ Chưa thực hiện *(sẵn sàng)* |
 | **5.7. Minh chứng sản phẩm chạy thực tế** | Live HTTPS CloudFront, Video Demo YouTube nhúng trực tiếp (`vF3kyvuShqo`), repo GitHub, Calculator & ảnh kiểm chứng thực tế | ✅ Hoàn thành |
+| **5.8. Hướng phát triển tương lai** | Mở rộng tính năng người dùng, xây dựng Hybrid Model đọc OCR giảm độ trễ & tăng độ chính xác, nâng cấp AWS (ECS Fargate, SQS, Route 53 + ACM, RDS Multi-AZ) | ✅ Hoàn thành |
 
 ---
 
@@ -171,4 +172,4 @@ Toàn bộ hệ thống cô lập theo 3 tầng mạng (`Public` → `Private Ap
 | :---: | :---: |
 | ![AWS WAF 4 Rules](static/images/5-Workshop/5.4-Deploy-MediMind/13-waf-rules.png) | ![CloudFront Deployed](static/images/5-Workshop/5.4-Deploy-MediMind/14-cloudfront-route53.png) |
 
-> **Trạng thái các chương 5.5 – 5.7:** Chương **5.5 (Vận hành, Chi phí & Kiểm thử Live)** và **5.7 (Minh chứng Live HTTPS & Video Demo YouTube)** đã hoàn thành đầy đủ; chương **5.6 (Dọn dẹp tài nguyên)** đã chuẩn bị trọn bộ hướng dẫn AWS Console + CLI để chạy ngay sau khi kết thúc bảo vệ live. Xem trọn bộ tại https://nitaxiso.github.io/aws-worklog-fcaj/#/workshop.
+> **Trạng thái các chương 5.5 – 5.8:** Chương **5.5 (Vận hành, Chi phí & Kiểm thử Live)**, **5.7 (Minh chứng Live HTTPS & Video Demo YouTube)** và **5.8 (Hướng phát triển tương lai)** đã hoàn thành đầy đủ; chương **5.6 (Dọn dẹp tài nguyên)** đã chuẩn bị trọn bộ hướng dẫn AWS Console + CLI để chạy ngay sau khi kết thúc bảo vệ live. Xem trọn bộ tại https://nitaxiso.github.io/aws-worklog-fcaj/#/workshop.

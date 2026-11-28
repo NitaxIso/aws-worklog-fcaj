@@ -114,10 +114,13 @@ assert.ok(propVi.includes('MediMind Clinical AI')&&propVi.includes('medimind-aws
 vm.runInContext("app.currentLang='en'",context);
 const propEn=context.portCheck.proposal();
 assert.ok(propEn.includes('MediMind Clinical AI')&&propEn.includes('medimind-aws-architecture.png')&&propEn.includes('$228.76'),'Proposal EN renders MediMind Clinical AI content and architecture diagram');
-assert.equal(vm.runInContext('app.data.workshopChapters.length',context),7,'Workshop includes all 7 FCAJ chapters (5.1 to 5.7)');
-for (const [lang, expected] of [['vi','07 CHƯƠNG WORKSHOP'],['en','7 WORKSHOP CHAPTERS']]) {
+assert.equal(vm.runInContext('app.data.workshopChapters.length',context),8,'Workshop includes all 8 chapters (5.1 to 5.8)');
+for (const [lang, expected] of [['vi','08 CHƯƠNG WORKSHOP'],['en','8 WORKSHOP CHAPTERS']]) {
  vm.runInContext(`app.currentLang='${lang}';app.currentRoute='workshop/5.7'`,context);
  const ws57=context.portCheck.evaluation();
- assert.ok(ws57.includes(expected)&&ws57.includes('vF3kyvuShqo')&&ws57.includes('d2typ9pphzk4as.cloudfront.net'),'Workshop 5.7 ('+lang+') renders 7-chapter sidebar, YouTube demo embed, and live HTTPS link');
+ assert.ok(ws57.includes(expected)&&ws57.includes('vF3kyvuShqo')&&ws57.includes('d2typ9pphzk4as.cloudfront.net'),'Workshop 5.7 ('+lang+') renders 8-chapter sidebar, YouTube demo embed, and live HTTPS link');
+ vm.runInContext(`app.currentLang='${lang}';app.currentRoute='workshop/5.8'`,context);
+ const ws58=context.portCheck.evaluation();
+ assert.ok(ws58.includes(expected)&&ws58.includes('Hybrid')&&ws58.includes('Fargate'),'Workshop 5.8 ('+lang+') renders Future Enhancements with Hybrid OCR and ECS Fargate');
 }
 })().catch(e=>{console.error(e);process.exitCode=1;});
